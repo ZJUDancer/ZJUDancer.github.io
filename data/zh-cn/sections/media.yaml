@@ -52,12 +52,33 @@ channels:
 years:
 - year: 2026
   items:
+  - date: "11.29"
+    title: RCAP 澳门邀请赛：ZJUDancer 夺得 Small 组冠军
+    source: RCAP MOI 2026 官方赛果
+    kind: competition
+    summary: 官方赛事成绩平台显示 ZJUDancer 位列第 1 名，获得 2026 年 RCAP 澳门邀请赛冠军。
+    url: https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX
+
+  - date: "11.27"
+    title: 2026 RCAP 澳门邀请赛官网
+    source: RCAP MOI 2026
+    kind: competition
+    summary: 赛事于 11 月 27–29 日在中国澳门举行，涵盖 Humanoid Soccer League 的 Small、Middle 和 Large 组别。
+    url: https://moi2026.robocupap.org/
+
+  - date: "10.26"
+    title: 2026 中国赛：ZJUDancer 小组赛第三名
+    source: 中国自动化学会
+    kind: competition
+    summary: ZJUDancer 参加 3V3 足球 AI 赛 - 类人组，小组赛排名第三。
+    url: https://rcccaa.drct-caa.org.cn/image/file/20261026/1792981862278705.pdf
+
   - date: "07"
     title: RoboCup 2026：首届人形足球联赛世界杯
     source: RoboCup HSL
     kind: competition
     summary: ZJUDancer 在韩国仁川参加 Small 组比赛，最终位列 5–8 名。
-    url: https://hsl.robocup.org/results-2026/
+    url: https://hsl.robocup.org/robocup-2026/results/
 
   - date: "04.20"
     title: 2026 中国赛类人组小组出线：ZJUDancer 晋级
@@ -70,7 +91,7 @@ years:
     title: Pi+ 平台助力浙大战队登顶德国公开赛
     source: 腾讯云开发者社区
     kind: competition
-    summary: ZJUDancer 以 5 胜 1 平进入决赛，随后 4:1 击败 Hamburg Bit-Bots，夺得 Small 组冠军。
+    summary: ZJUDancer 以 5 胜 1 平进入决赛，随后 4:0 击败 Hamburg Bit-Bots，夺得 Small 组冠军。
     url: https://cloud.tencent.com/developer/news/3716257
     image: images/media/german-open-2026-1.jpg
 
@@ -78,7 +99,7 @@ years:
     title: 中德高校纷纷夺冠！机器人“打架”好燃！
     source: 德国留学那点事 / 微信
     kind: competition
-    summary: 现场报道德国公开赛：ZJUDancer 决赛 4:1 战胜 Hamburg Bit-Bots 夺冠，文中含赛场与观众照片。
+    summary: 现场报道德国公开赛：ZJUDancer 决赛 4:0 战胜 Hamburg Bit-Bots 夺冠，文中含赛场与观众照片。
     url: https://mp.weixin.qq.com/s?__biz=MzAwNDg0Njg2NQ==&mid=2649539426&idx=1&sn=6b57015613caea39ef8a00a7fd9ecc8e
     image: images/media/wechat-german-open-2026.jpg
 
@@ -86,7 +107,7 @@ years:
     title: RoboCup 2026 德国公开赛：ZJUDancer 夺冠
     source: RoboCup HSL
     kind: competition
-    summary: 官方赛果页显示 ZJUDancer 小组赛 3 胜 1 平，半决赛 1:0 胜 Berlin United，决赛 4:1 胜 Hamburg Bit-Bots。
+    summary: 官方赛果页显示 ZJUDancer 小组赛 3 胜 1 平，半决赛 1:0 胜 Berlin United，决赛 4:0 胜 Hamburg Bit-Bots。
     url: https://hsl.robocup.org/2026-robocup-german-open/
 
 - year: 2025

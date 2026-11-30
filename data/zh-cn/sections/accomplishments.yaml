@@ -50,6 +50,22 @@ labels:
 # 说明栏引用官方原文名次，便于逐条核对
 competitions:
 - date: "2026"
+  type: rcap
+  name: RoboCup 亚太机器人世界杯（RCAP）澳门邀请赛 2026（中国澳门，类人组 - Small Division）
+  award: 冠军
+  result: gold
+  url: https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX
+  note: 官方名次：1st ZJUDancer。
+
+- date: "2026"
+  type: china
+  name: 2026 中国机器人大赛暨 RoboCup 机器人世界杯中国赛（3V3 足球 AI 赛 - 类人组）
+  award: 小组赛第三名
+  result: other
+  url: https://rcccaa.drct-caa.org.cn/image/file/20261026/1792981862278705.pdf
+  note: 小组赛：3rd ZJUDancer。
+
+- date: "2026"
   type: german
   name: RoboCup 德国公开赛 2026（德国科隆，类人组 - Small Division）
   award: 冠军
@@ -62,7 +78,7 @@ competitions:
   name: RoboCup 2026 世界杯（韩国仁川，类人组 - Small Division）
   award: 5–8 名
   result: other
-  url: https://hsl.robocup.org/results-2026/
+  url: https://hsl.robocup.org/robocup-2026/results/
   note: 附加赛 4:1 胜 ICHIRO ITS，1/4 决赛 2:7 负于 Invic。官方前三：Invic / Hamburg Bit-Bots / GeoHBots。
 
 - date: "2025"
