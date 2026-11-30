@@ -51,6 +51,22 @@ labels:
 # The notes quote the official standings so every row can be checked against the source
 competitions:
 - date: "2026"
+  type: rcap
+  name: RoboCup Asia-Pacific (RCAP) Macao Invitational Tournament 2026 (Macao, China, Humanoid Soccer League - Small Division)
+  award: Champion
+  result: gold
+  url: https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX
+  note: "Official standings: 1st ZJUDancer."
+
+- date: "2026"
+  type: china
+  name: 2026 China Robot Competition and RoboCup China Open (3v3 Football AI Competition - Humanoid Division)
+  award: Third place in group stage
+  result: other
+  url: https://rcccaa.drct-caa.org.cn/image/file/20261026/1792981862278705.pdf
+  note: "Group stage: 3rd ZJUDancer."
+
+- date: "2026"
   type: german
   name: RoboCup German Open 2026 (Cologne, Germany, Humanoid Soccer League - Small Division)
   award: Champion
@@ -63,7 +79,7 @@ competitions:
   name: RoboCup 2026 World Championship (Incheon, Korea, Humanoid Soccer League - Small Division)
   award: Fifth to eighth
   result: other
-  url: https://hsl.robocup.org/results-2026/
+  url: https://hsl.robocup.org/robocup-2026/results/
   note: "Play-in won 4:1 against ICHIRO ITS, quarter-final lost 2:7 to Invic. Official top three: Invic, Hamburg Bit-Bots, GeoHBots."
 
 - date: "2025"

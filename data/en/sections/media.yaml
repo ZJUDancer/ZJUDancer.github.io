@@ -53,12 +53,33 @@ channels:
 years:
 - year: 2026
   items:
+  - date: "11.29"
+    title: "RCAP Macao Invitational Tournament: ZJUDancer wins the Small division"
+    source: RCAP MOI 2026 official results
+    kind: competition
+    summary: The official tournament results platform ranks ZJUDancer first, making the team the 2026 RCAP Macao Invitational champion.
+    url: https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX
+
+  - date: "11.27"
+    title: 2026 RCAP Macao Invitational Tournament official website
+    source: RCAP MOI 2026
+    kind: competition
+    summary: The tournament was held in Macao, China, from 27-29 November and covered the Small, Middle and Large divisions of the Humanoid Soccer League.
+    url: https://moi2026.robocupap.org/
+
+  - date: "10.26"
+    title: "2026 RoboCup China Open: ZJUDancer finishes third in the group stage"
+    source: Chinese Association of Automation
+    kind: competition
+    summary: ZJUDancer competed in the 3v3 Football AI Competition - Humanoid Division and finished third in the group stage.
+    url: https://rcccaa.drct-caa.org.cn/image/file/20261026/1792981862278705.pdf
+
   - date: "07"
     title: "RoboCup 2026: the first Humanoid Soccer League World Cup"
     source: RoboCup HSL
     kind: competition
     summary: ZJUDancer competed in the Small division in Incheon, Korea, and finished 5th–8th.
-    url: https://hsl.robocup.org/results-2026/
+    url: https://hsl.robocup.org/robocup-2026/results/
 
   - date: "04.20"
     title: "2026 RoboCup China Open: ZJUDancer advances from the Small group"
@@ -71,7 +92,7 @@ years:
     title: Pi+ platform helps the ZJU team win the German Open
     source: Tencent Cloud Developer Community
     kind: competition
-    summary: ZJUDancer reached the final with five wins and one draw, then beat Hamburg Bit-Bots 4:1 to win the Small division.
+    summary: ZJUDancer reached the final with five wins and one draw, then beat Hamburg Bit-Bots 4:0 to win the Small division.
     url: https://cloud.tencent.com/developer/news/3716257
     image: images/media/german-open-2026-1.jpg
 
@@ -79,7 +100,7 @@ years:
     title: Chinese and German universities take the honours at the German Open
     source: German Study Abroad / WeChat
     kind: competition
-    summary: An on-site report on the German Open, where ZJUDancer beat Hamburg Bit-Bots 4:1 in the final, with photos from the arena.
+    summary: An on-site report on the German Open, where ZJUDancer beat Hamburg Bit-Bots 4:0 in the final, with photos from the arena.
     url: https://mp.weixin.qq.com/s?__biz=MzAwNDg0Njg2NQ==&mid=2649539426&idx=1&sn=6b57015613caea39ef8a00a7fd9ecc8e
     image: images/media/wechat-german-open-2026.jpg
 
@@ -87,7 +108,7 @@ years:
     title: "RoboCup German Open 2026: ZJUDancer wins the title"
     source: RoboCup HSL
     kind: competition
-    summary: The official results page shows ZJUDancer going 3-1-0 in the group, beating Berlin United 1–0 in the semi-final and Hamburg Bit-Bots 4–1 in the final.
+    summary: The official results page shows ZJUDancer going 3-1-0 in the group, beating Berlin United 1–0 in the semi-final and Hamburg Bit-Bots 4–0 in the final.
     url: https://hsl.robocup.org/2026-robocup-german-open/
 
 - year: 2025
