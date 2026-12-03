@@ -4,7 +4,7 @@ name: Theme Update
 # 不直接改发布分支。
 # 这里跟随主题的正式发布版（v4.x）；如果想跟主题的 main 分支，
 # 把下面的 `mise run update` 换成 `mise run update-to-main` 即可。
-# 注意：仓库默认分支是遗留的 master，所以这里显式检出并以 faster_website 为 PR 目标。
+# 发布分支 main 即仓库默认分支；这里显式检出并以它为 PR 目标。
 on:
   schedule:
     - cron: "0 1 * * 1" # 每周一 09:00（UTC+8）
@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: faster_website
+          ref: main
 
       # 按 mise.toml 安装 hugo-extended / go / node
       - uses: jdx/mise-action@v5
@@ -36,7 +36,7 @@ jobs:
       - name: Create pull request
         uses: peter-evans/create-pull-request@v8
         with:
-          base: faster_website
+          base: main
           branch: chore/update-toha-theme
           delete-branch: true
           labels: dependencies

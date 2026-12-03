@@ -7,3 +7,18 @@ public/*
 .hugo_build.lock
 assets/jsconfig.json
 packages/hugoautogen/
+
+# 操作系统杂物与编辑器产物（纯个人编辑器配置放全局 gitignore）
+Thumbs.db
+desktop.ini
+.DS_Store
+*.code-workspace
+*.log
+*.bak
+*~
+
+# 凭据与本地环境：任何时候都不入库
+.env
+.env.*
+*.pem
+*.key
