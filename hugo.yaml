@@ -77,9 +77,9 @@ params:
     favicon: /images/site/zjudancerfavicon.png
 
   # GitHub repo of your site
-  gitRepo: https://github.com/ZJUDancer/ZJUDancer.github.io/tree/faster_website
+  gitRepo: https://github.com/ZJUDancer/ZJUDancer.github.io/tree/main
   # Default branch of your Git repo
-  gitBranch: faster_website
+  gitBranch: main
 
   # Configure the number of section title visible in the top navbar
   topNavbar:

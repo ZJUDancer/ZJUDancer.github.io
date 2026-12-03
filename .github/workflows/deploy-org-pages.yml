@@ -1,15 +1,15 @@
 name: Deploy ZJUDancer.github.io
 
-# Publish the organization site from the Hugo source on faster_website.
+# Publish the organization site from the Hugo source on main.
 # The repository-level Pages source is "GitHub Actions".
 #
 # Do not add a PUT /pages step here: the workflow GITHUB_TOKEN cannot change
 # repository Pages settings ("Resource not accessible by integration").
-# The github-pages environment protection rule also rejects faster_website,
+# The github-pages environment protection rule only accepts the default branch,
 # so this job intentionally does not bind that environment.
 on:
   push:
-    branches: [faster_website]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

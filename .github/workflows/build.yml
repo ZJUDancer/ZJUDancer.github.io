@@ -1,11 +1,10 @@
 name: Build
 
 # 每次 PR 以及推送到发布分支都构建一次，确认站点还能正常生成。
-# （master 是遗留的旧站源码分支，不参与构建。）
 on:
   pull_request:
   push:
-    branches: [faster_website]
+    branches: [main]
   workflow_dispatch:
 
 jobs:

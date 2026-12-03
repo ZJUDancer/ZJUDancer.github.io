@@ -37,4 +37,4 @@ mise run build
 
 ## 部署
 
-部署由 GitHub Actions 完成。当前组织站点由 `faster_website` 分支发布到 <https://zjudancer.github.io/>，具体配置见 `.github/workflows/`。
+部署由 GitHub Actions 完成。当前组织站点由 `main` 分支发布到 <https://zjudancer.github.io/>，具体配置见 `.github/workflows/`。
