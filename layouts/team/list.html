@@ -10,6 +10,18 @@
 
 {{ define "header" }}
 {{ with .Description }}<meta name="description" content="{{ . }}" />{{ end }}
+{{/* 预加载队伍历史 hero 图（与 sections/experiences.html 相同的处理参数），改善本页 LCP */}}
+{{ $sections := hugo.Data.sections }}
+{{ if (index hugo.Data site.Language.Lang).sections }}
+{{ $sections = (index hugo.Data site.Language.Lang).sections }}
+{{ end }}
+{{ with (index $sections "history") }}
+{{ with .heroImage }}
+{{ with resources.Get . }}
+<link rel="preload" as="image" href="{{ (.Fill "1600x900 Center webp").RelPermalink }}" />
+{{ end }}
+{{ end }}
+{{ end }}
 {{ end }}
 
 {{ define "content" }}

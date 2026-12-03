@@ -14,7 +14,7 @@ section:
   # hideTitle: true
 
 # 表格上方的一句话说明
-intro: ZJUDancer 的参赛成绩，取自官方成绩页或同期权威报道。点击比赛名称可查看来源，点击下方赛事类型可筛选表格。
+intro: 比分停在终场，队伍继续向前。每一行成绩，都是下一场的起点。
 
 # 表格上方筛选栏使用的赛事类型。
 # 筛选按钮按此顺序生成，且只有该类型下确实有记录时才会出现；
@@ -46,205 +46,219 @@ labels:
 
 # 比赛记录
 # type 取值见上方 types；result 取值：gold=冠军（第 1 名）/ silver=亚军（第 2 名）/ bronze=季军（第 3 名）/ other=其他名次
-# url 为该项赛事主办方发布的官方成绩页
-# 说明栏引用官方原文名次，便于逐条核对
+#
+# 统一规范（增改记录时请遵守）：
+# 1) 来源 url：优先赛事主办方官方成绩页/成绩公示/冠军名单 PDF；官网失效时用官方页的
+#    Web Archive 存档快照（如 2019 德国公开赛）；两者皆无时用同期权威报道（官方媒体、
+#    高校官方新闻，如 2010/2020 中国赛）。不用自媒体与第三方转载。
+# 2) 成绩 award：取最高如实表述——官方最终名次（冠军/亚军/季军/第四名）＞ 淘汰赛轮次
+#    （八强/十六强；小组未出线但该轮参赛队数恰为该规模时亦记该轮次，如 2008 第二轮
+#    循环共 16 队记十六强、2024/2026 中国赛小组未出线记十六强）＞ 小组名次（小组第X）。
+#    不写 N/A，不写「第X轮循环」这类过程性描述。
+# 3) 说明 note：统一两段式——官方名次脉络（前三链条，或本队名次及上下队伍：头上队伍
+#    解释失利、脚下队伍体现实力）＋ 关键战与特殊战绩（胜强队比分、不败/零失球/点球胜等），
+#    分号分隔，不留空。比分与战绩须能在来源或同期权威报道中核对。
+# 4) 名称 name：赛事官方名称 + 年份（举办城市，当年组别官方名称）。组别随年份官方命名：
+#    2007–2025 为 Humanoid League KidSize；2026 起类人联赛并入 Humanoid Soccer League，
+#    分 Small/Middle/Large Division（澳门邀请赛本队参加 Middle Division，以浙大–港科大
+#    （广州）联队 HCL-Dancer 名义注册）；中国赛赛区项目名以秩序册/成绩公示为准。
 competitions:
 - date: "2026"
   type: rcap
-  name: RoboCup 亚太机器人世界杯（RCAP）澳门邀请赛 2026（中国澳门，类人组 - Small Division）
+  name: RoboCup 亚太机器人世界杯澳门邀请赛 2026（中国澳门，Humanoid Soccer League Middle Division）
   award: 冠军
   result: gold
-  url: https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX
-  note: 官方名次：1st ZJUDancer。
+  url: https://moi2026.robocupap.org/wp-content/results/7.%20RCAP-MOI%202026_Award_Humanoid_Major.pdf
+  note: "以浙大–港科大（广州）联队 HCL-Dancer 名义参赛；官方名次 HCL-Dancer / PCMS-HRG-Alpha / Starkit；小组赛三战全胜进 27 球，决赛 10:6 胜 PCMS-HRG-Alpha，全程不败。"
 
 - date: "2026"
   type: china
-  name: 2026 中国机器人大赛暨 RoboCup 机器人世界杯中国赛（3V3 足球 AI 赛 - 类人组）
-  award: 小组赛第三名
+  name: 2026 中国机器人大赛暨 RoboCup 机器人世界杯中国赛·中国机器人大赛赛区（中国杭州，3V3 足球 AI 赛 - 类人组）
+  award: 十六强
   result: other
   url: https://rcccaa.drct-caa.org.cn/image/file/20261026/1792981862278705.pdf
-  note: 小组赛：3rd ZJUDancer。
+  note: "该赛事 16 队参赛；官方成绩公示冠军中国农业大学山海队、季军北京信息科技大学 Water 队（两队均为 2026 世界杯 Large Division 奖牌队）；本队小组未出线。"
 
 - date: "2026"
   type: german
-  name: RoboCup 德国公开赛 2026（德国科隆，类人组 - Small Division）
+  name: RoboCup 德国公开赛 2026（德国科隆，Humanoid Soccer League Small Division）
   award: 冠军
   result: gold
   url: https://robocup.de/germanopen-2026/ergebnisse/major/humanoid-soccer-league
-  note: 官方名次：1st ZJUDancer / 2nd Hamburg Bit-Bots / 3rd Berlin United；半决赛 1:0、决赛 4:0 全胜。
+  note: "官方名次 ZJUDancer / Hamburg Bit-Bots / Berlin United；六战 5 胜 1 平不败，小组赛 4:0 胜 Berlin United，半决赛 1:0、决赛 4:0 胜 Hamburg Bit-Bots。"
 
 - date: "2026"
   type: world
-  name: RoboCup 2026 世界杯（韩国仁川，类人组 - Small Division）
+  name: RoboCup 2026 世界杯（韩国仁川，Humanoid Soccer League Small Division）
   award: 5–8 名
   result: other
   url: https://hsl.robocup.org/robocup-2026/results/
-  note: 附加赛 4:1 胜 ICHIRO ITS，1/4 决赛 2:7 负于 Invic。官方前三：Invic / Hamburg Bit-Bots / GeoHBots。
+  note: "官方前三 Invic / Hamburg Bit-Bots / GeoHBots；瑞士轮 2 胜 2 平 1 负（唯一负场 2:3 负亚军 Hamburg Bit-Bots），附加赛 4:1 胜 ICHIRO ITS，1/4 决赛负冠军 Invic。"
 
 - date: "2025"
   type: world
-  name: RoboCup 2025 世界杯（巴西萨尔瓦多，类人组 - KidSize）
+  name: RoboCup 2025 世界杯（巴西萨尔瓦多，Humanoid League KidSize）
   award: 第四名
   result: other
   url: https://humanoid.robocup.org/robocup-2025/schedule-and-results-rc-hl-2025/
-  note: 官方前三：Boosted HTWK / THMOS / NUbots。
+  note: "官方前三 Boosted HTWK / THMOS / NUbots；1/4 决赛 3:0 胜 Blenders FC，半决赛负冠军 Boosted HTWK、季军赛负 NUbots。"
 
 - date: "2024"
   type: world
-  name: RoboCup 2024 世界杯（荷兰埃因霍温，类人组 - KidSize）
+  name: RoboCup 2024 世界杯（荷兰埃因霍温，Humanoid League KidSize）
   award: 十六强
   result: other
   url: https://humanoid.robocup.org/hl-2024/results-rc-hl-2024/kid-and-adult-sizes-games/
-  note: 官方前三：CIT Brains / KURA / Barelang FC。
+  note: "官方前三 CIT Brains / KURA / Barelang FC；小组 B 第三（列 UTRA Robosoccer 之前），小组赛 3:0 胜 UTRA Robosoccer，同组 KURA、Barelang FC 获该届亚、季军。"
 
 - date: "2023"
   type: rcap
-  name: 亚太机器人世界杯天津国际邀请赛 2023（中国天津，类人组）
+  name: RoboCup 亚太机器人世界杯天津国际邀请赛 2023（中国天津，Humanoid League KidSize）
   award: 冠军
   result: gold
-  url: https://tji2023.robocupap.org/results/
-  note: 官方名次：1st ZJUDancer / 2nd Beihang Robotics Team / 3rd TH-MOS。
+  url: https://www.tji2023.robocupap.org/wp-content/4.%20RCAP-TJI2023_Awards_RoboCupSoccer.pdf
+  note: "官方名次 ZJUDancer / Beihang Robotics Team / TH-MOS；小组赛 4:0 胜清华大学代表队，决赛 5:0，全程零失球。"
 
 - date: "2023"
   type: rcap
-  name: 亚太机器人世界杯 2023（韩国平昌，类人组 - KidSize）
+  name: RoboCup 亚太机器人世界杯 2023（韩国平昌，Humanoid League KidSize）
   award: 季军
   result: bronze
-  url: https://2023.robocupap.org/results/
-  note: 官方名次：1st RO:BIT / 2nd R-SCUAD / 3rd ZJUDancer。
+  url: https://2023.robocupap.org/wp-content/uploads/results/RCAP2023_Award_Humanoid.pdf
+  note: "官方名次 RO:BIT / R-SCUAD / ZJUDancer。"
 
 - date: "2020"
   type: china
-  name: RoboCup 机器人世界杯中国赛 2020（中国南京，类人组）
+  name: RoboCup 机器人世界杯中国赛 2020（中国南京，Humanoid League KidSize）
   award: 冠军
   result: gold
   url: http://www.cse.zju.edu.cn/2020/1120/c39283a2714518/page.htm
-  note: ""
+  note: "小组赛连胜东南大学、清华大学代表队，决赛 7:0 胜西北工业大学代表队，全程零失球。"
 
 - date: "2019"
   type: world
-  name: RoboCup 2019 世界杯（澳大利亚悉尼，类人组 - KidSize）
+  name: RoboCup 2019 世界杯（澳大利亚悉尼，Humanoid League KidSize）
   award: 亚军
   result: silver
   url: https://humanoid.robocup.org/hl-2019/results/
-  note: 官方名次：1st Rhoban / 2nd ZJUDancer / 3rd CIT Brains；Drop-In 第 3。
+  note: "官方名次 Rhoban / ZJUDancer / CIT Brains；小组赛 4:2 胜该届季军 CIT Brains，Drop-In 季军。"
 
 - date: "2019"
   type: german
-  name: RoboCup 德国公开赛 2019（德国马格德堡，类人组 KidSize）
+  name: RoboCup 德国公开赛 2019（德国马格德堡，Humanoid League KidSize）
   award: 亚军
   result: silver
   url: https://web.archive.org/web/20210925180353/https://2019.robocupgermanopen.de/en/results/major/humanoid-kid-size
-  note: 官方名次：1st Rhoban FC / 2nd ZJUDancer / 3rd Starkit。
+  note: "官方名次 Rhoban FC / ZJUDancer / Starkit。"
 
 - date: "2018"
   type: world
-  name: RoboCup 2018 世界杯（加拿大蒙特利尔，类人组 - KidSize）
+  name: RoboCup 2018 世界杯（加拿大蒙特利尔，Humanoid League KidSize）
   award: 第四名
   result: other
   url: https://humanoid.robocup.org/hl-2018/results/
-  note: 官方前三：Rhoban / MRL-HSL / Barelang FC；十六强、八强均获胜；Drop-In 第 2。
+  note: "官方前三 Rhoban / MRL-HSL / Barelang FC；1/8 决赛 7:0、1/4 决赛 5:0 胜 SYCU-Legendary，半决赛负亚军 MRL-HSL、季军赛负季军 Barelang FC；Drop-In 亚军。"
 
 - date: "2017"
   type: world
-  name: RoboCup 2017 世界杯（日本名古屋，类人组 - KidSize）
+  name: RoboCup 2017 世界杯（日本名古屋，Humanoid League KidSize）
   award: 亚军
   result: silver
   url: https://humanoid.robocup.org/hl-2017/results/
-  note: 官方名次：1st Rhoban / 2nd ZJUDancer / 3rd CIT Brains；Drop-In 第 2。
+  note: "官方名次 Rhoban / ZJUDancer / CIT Brains；1/4 决赛 6:0 胜 NUbots、半决赛 1:0 胜该届季军 CIT Brains，唯一负场为决赛；Drop-In 亚军。"
 
 - date: "2017"
   type: iran
-  name: RoboCup 伊朗公开赛 2017（伊朗德黑兰，类人组 - KidSize）
+  name: RoboCup 伊朗公开赛 2017（伊朗德黑兰，Humanoid League KidSize）
   award: 冠军
   result: gold
   url: https://en.mehrnews.com/news/124630/Iran-s-MRL-team-comes-1st-at-RoboCup-IranOpen-201-7
-  note: 名次：1st ZJUDancer / 2nd MRL-HSL / 3rd FUmanoids - Berlin United；决赛 4:2 胜 MRL-HSL。
+  note: "官方名次 ZJUDancer / MRL-HSL / FUmanoids-Berlin United；压东道主伊朗传统强队 MRL-HSL 夺冠。"
 
 - date: "2016"
   type: world
-  name: RoboCup 2016 世界杯（德国莱比锡，类人组 - KidSize）
+  name: RoboCup 2016 世界杯（德国莱比锡，Humanoid League KidSize）
   award: 亚军
   result: silver
   url: https://humanoid.robocup.org/hl-2016/results/
-  note: 官方名次：1st Rhoban / 2nd ZJUDancer / 3rd CIT Brains。
+  note: "官方名次 Rhoban / ZJUDancer / CIT Brains；半决赛点球 1:0 淘汰该届季军 CIT Brains，决赛点球 4:5 负 Rhoban，常规时间全程不败。"
 
 - date: "2015"
   type: world
-  name: RoboCup 2015 世界杯（中国合肥，类人组 - KidSize）
+  name: RoboCup 2015 世界杯（中国合肥，Humanoid League KidSize）
   award: 亚军
   result: silver
   url: https://humanoid.robocup.org/hl-2015/results/
-  note: 官方名次：1st CIT Brains Kid / 2nd ZJUDancer / 3rd Rhoban。
+  note: "官方名次 CIT Brains Kid / ZJUDancer / Rhoban；半决赛 2:0 胜该届季军 Rhoban，唯一负场为决赛 0:1。"
 
 - date: "2014"
   type: world
-  name: RoboCup 2014 世界杯（巴西若昂佩索阿，类人组 - KidSize）
+  name: RoboCup 2014 世界杯（巴西若昂佩索阿，Humanoid League KidSize）
   award: 八强
   result: other
   url: https://humanoid.robocup.org/hl-2014/results/
-  note: 官方前三：CIT Brains / Bold Hearts / Baset；小组 H、L 均列第 1。
+  note: "官方前三 CIT Brains / Bold Hearts / Baset；小组 H、L 均列第一（五战全胜），1/4 决赛负该届季军 Baset。"
 
 - date: "2013"
   type: world
-  name: RoboCup 2013 世界杯（荷兰埃因霍温，类人组 - KidSize）
+  name: RoboCup 2013 世界杯（荷兰埃因霍温，Humanoid League KidSize）
   award: 季军
   result: bronze
   url: https://humanoid.robocup.org/hl-2013/results/
-  note: 官方名次：1st Team DARwIn / 2nd AUTMan / 3rd ZJUDancer；三四名决赛 5:1 胜 CIT Brains Kid。
+  note: "官方名次 Team DARwIn / AUTMan / ZJUDancer；半决赛前六连胜零失球（进 37 球），季军赛 5:1 胜 CIT Brains Kid。"
 
 - date: "2012"
   type: world
-  name: RoboCup 2012 世界杯（墨西哥城，类人组 - KidSize）
+  name: RoboCup 2012 世界杯（墨西哥墨西哥城，Humanoid League KidSize）
   award: 第四名
   result: other
   url: https://humanoid.robocup.org/hl-2012/results/
-  note: 官方前三：Team DARwIn / CIT Brains Kid / Darmstadt；1/4 决赛 4:2 胜 MRL。
+  note: "官方前三 Team DARwIn / CIT Brains Kid / Darmstadt Dribblers；两轮循环均小组第一（含 5:0 胜 FUmanoids、5:0 胜 NUbots），1/4 决赛 4:2 胜 MRL，半决赛与季军赛分别负冠军与季军。"
 
 - date: "2011"
   type: world
-  name: RoboCup 2011 世界杯（土耳其伊斯坦布尔，类人组 - KidSize）
+  name: RoboCup 2011 世界杯（土耳其伊斯坦布尔，Humanoid League KidSize）
   award: 八强
   result: other
   url: https://humanoid.robocup.org/hl-2011/results/
-  note: 官方前三：Team DARwIn / CIT Brains / Darmstadt。
+  note: "官方前三 Team DARwIn / CIT Brains / Darmstadt Dribblers；中间轮 3:0 胜 MRL，1/4 决赛负该届亚军 CIT Brains。"
 
 - date: "2010"
   type: world
-  name: RoboCup 2010 世界杯（新加坡，类人组 - KidSize）
+  name: RoboCup 2010 世界杯（新加坡，Humanoid League KidSize）
   award: 八强
   result: other
   url: https://humanoid.robocup.org/hl-2010/results/
-  note: 官方前三：Darmstadt / FUmanoids / CIT Brains Kid；小组 E 第 1。
+  note: "官方前三 Darmstadt Dribblers / FUmanoids / CIT Brains Kid；小组 E 第一（两战全胜进 13 球零失球），1/4 决赛 3:5 负该届季军 CIT Brains Kid。"
 
 - date: "2010"
   type: china
-  name: 中国机器人大赛暨 RoboCup 公开赛 2010（中国鄂尔多斯，类人组 - KidSize）
+  name: 中国机器人大赛暨 RoboCup 公开赛 2010（中国鄂尔多斯，Humanoid League KidSize）
   award: 冠军
   result: gold
   url: https://www.zju.edu.cn/2010/0728/c41533a62885/page.htm
-  note: 全胜卫冕全国冠军，进 25 球零失球；此前 2007、2009 年也曾夺冠。
+  note: "单循环全战全胜卫冕，进 25 球零失球；此前 2007、2009 年两度夺得该项全国冠军。"
 
 - date: "2009"
   type: world
-  name: RoboCup 2009 世界杯（奥地利格拉茨，类人组 - KidSize）
+  name: RoboCup 2009 世界杯（奥地利格拉茨，Humanoid League KidSize）
   award: 八强
   result: other
   url: https://humanoid.robocup.org/hl-2009/results/
-  note: 官方前三：Darmstadt / FUmanoids / CIT Brains Kid；小组 D 第 1。
+  note: "官方前三 Darmstadt Dribblers / FUmanoids / CIT Brains Kid；小组 D 第一（两战全胜进 14 球零失球），1/4 决赛负该届冠军 Darmstadt Dribblers。"
 
 - date: "2008"
   type: world
-  name: RoboCup 2008 世界杯（中国苏州，类人组 - KidSize）
-  award: 第二轮循环
+  name: RoboCup 2008 世界杯（中国苏州，Humanoid League KidSize）
+  award: 十六强
   result: other
   url: https://humanoid.robocup.org/hl-2008/results/
-  note: 官方前三：NimbRo / Team Osaka / CIT Brains；中间轮战胜 Robo Erectus。
+  note: "官方前三 NimbRo / Team Osaka / CIT Brains；首轮两度 0:0 平 B-Human，中间轮 1:0 胜 Robo Erectus 晋级第二轮（16 队），第二轮 4:1 胜 UChile Roadrunners。"
 
 - date: "2007"
   type: world
-  name: RoboCup 2007 世界杯（美国亚特兰大，类人组 - KidSize）
-  award: 首轮循环
+  name: RoboCup 2007 世界杯（美国亚特兰大，Humanoid League KidSize）
+  award: 小组第三
   result: other
   url: https://humanoid.robocup.org/hl-2007/results/
-  note: 官方前三：NimbRo / Team Osaka / FUmanoid。
+  note: "官方前三 NimbRo / Team Osaka / FUmanoid；小组 A 第三（2 胜 2 平 1 负），1:0 胜该届第四名 Team RO-PE。"

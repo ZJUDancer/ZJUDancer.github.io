@@ -1,9 +1,7 @@
-# ⚠️ 托管在仓库子路径下时，baseURL 必须写完整地址（形如
-# https://<github_username>.github.io/<repo_name>/），否则图片等资源路径会错。
-# 下面是 GitHub Pages「项目站点」的地址，前提是本仓库名为 website。
-# 部署时由工作流用 `-b` 覆盖（见 .github/workflows/deploy-pages.yml），
-# Netlify 也用自己的域名覆盖（见 netlify.toml）。本地 `mise run build` 只会用这里的值。
-baseURL: https://zjudancer.github.io/website/
+# 组织站点发布在根路径 https://zjudancer.github.io/。
+# 部署时工作流仍会用 `-b` 覆盖（见 .github/workflows/deploy-org-pages.yml）；
+# 本地 `mise run build` 用这里的值，与线上一致。
+baseURL: https://zjudancer.github.io/
 
 locale: zh-cn
 title: "ZJUDancer"
@@ -12,15 +10,8 @@ title: "ZJUDancer"
 module:
   imports:
     - path: github.com/hugo-toha/toha/v4
-  mounts:
-    # 整目录发布项目自己的 static/。
-    # 注意：Hugo 里一旦为某个部件显式写了 mounts，该部件的默认挂载就不再生效，
-    # 所以这里必须自己把 static 挂上。以前这里只挂了 static/files，
-    # 结果 static/ 下的其他文件（例如 static/videos/*）从来没有被发布出去过。
-    - source: static
-      target: static
-    # /flags（国旗）、/files（Mulish 字体）、/fonts（KaTeX 字体）这三项由主题自己的
-    # hugo.yaml 挂载（module.mounts），项目里不需要重复声明。
+  # 不自定义 mounts：static/ 只放无需处理的直发文件（如 og 分享图），
+  # Hugo 的默认挂载会自动发布它；其余图片素材都在 assets/ 里由模板处理。
 
 # Manage languages
 # For any more details, you can check the official documentation: https://gohugo.io/content-management/multilingual/
@@ -48,13 +39,12 @@ markup:
     endLevel: 6
     ordered: false
 
-# At least HTML and JSON are required for the main HTML content and
-# client-side JavaScript search
+# 站点没有站内搜索页（主题搜索需要一个 layout: search 的内容页，本项目没有），
+# 因此不再输出 JSON 索引；保留 HTML 与 RSS。
 outputs:
   home:
     - HTML
     - RSS
-    - JSON
 
 # 站点没有博文/笔记，主题的分类页（/tags/、/categories/）只会生成一堆空页面，
 # 这里直接关掉这两类页面的生成。将来若重新启用带标签的内容，删掉这个配置即可。
@@ -65,6 +55,9 @@ disableKinds:
 # Enable global emoji support
 enableEmoji: true
 
+# 生成 /robots.txt（模板见 layouts/robots.txt），指向 sitemap
+enableRobotsTXT: true
+
 # Site parameters
 params:
   # 首次访问时按访客的系统语言自动切到中文/英文版本，并记住手动切换过的选择。
@@ -73,8 +66,8 @@ params:
 
   # Background images of the landing page, crossfading on a 5-second cycle
   backgrounds:
-    - /images/site/2026RoboCupIncheonZJUDancerHamburgBitBots.png
-    - /images/site/2026RoboCupChinaOpenZJUDancer.png
+    - /images/site/2026RoboCupIncheonZJUDancerHamburgBitBots.jpg
+    - /images/site/2026RoboCupChinaOpenZJUDancer.jpg
 
   # Provide logos for your site. The inverted logo will be used in the initial
   # transparent navbar and the main logo will be used in the non-transparent navbar.
@@ -84,9 +77,9 @@ params:
     favicon: /images/site/zjudancerfavicon.png
 
   # GitHub repo of your site
-  gitRepo: https://github.com/ZJUDancer/ZJUDancer.github.io/tree/new_website
+  gitRepo: https://github.com/ZJUDancer/ZJUDancer.github.io/tree/faster_website
   # Default branch of your Git repo
-  gitBranch: new_website
+  gitBranch: faster_website
 
   # Configure the number of section title visible in the top navbar
   topNavbar:
@@ -176,38 +169,14 @@ params:
           #   autoInit: true
           #   hideDeleted: false
 
-          # Enable Analytics
+    # 统计已关闭：原先填的 G-H4LBG7NDFZ 是主题示例配置里的遗留 ID，数据发到了别人的账户。
+    # 将来要启用请注册自己的服务并填自己的 ID；GA 在大陆基本不可达，可考虑轻量替代方案。
     analytics:
-      enable: true
-      services:
-        # Google Analytics
-        google:
-          id: G-H4LBG7NDFZ
-        # # CounterDev
-        # counterDev:
-        #   id: <your counterdev id>
-        # # GoatCounter
-        # goatCounter:
-        #   code: <your goat counter code>
-        # # Matomo / Piwik
-        # matomo:
-        #   instance: matomo.example.com
-        #   siteId: 1 # Or any other number
+      enable: false
 
-        # Enable Support
+    # 打赏/支持链接关闭；原 kofi 配置是主题作者遗留，已删除。
     support:
       enable: false
-      services:
-        kofi:
-          user: hossainemruz
-          text: Tip Me
-          textColor: '#f9fafc'
-          backgroundColor: '#248aaa'
-        # buymeacoffee:
-        #   user: <your buymeacoffee.com user>
-        #   text: Support me on Buy me a coffee!
-        #   info: Buy me a coffee!
-        #   color: '#FFDD00'
 
         # specify whether you want to show Table of Contents in reading page
     toc:
@@ -226,10 +195,10 @@ params:
       #   - languageCode: en
       #     countryCode: us
 
-      # ---- 下面这些「内容类功能」本站一律关闭 ----
-      # 主题会把每个功能的 JS 都打进同一个 application.js，只有关掉开关才会在构建期被裁掉。
-      # 这个站点没有任何博文/笔记内容（blog、notes 都是关的），所以这些代码纯属白下载：
-      # 六项全开时 JS 是 6.1 MB（gzip 1.8 MB），全关后降到 1.8 MB（gzip 0.6 MB）。
+      # ---- 下面这些「内容类功能」按站点需要开关 ----
+      # 项目已用 js.Batch 做代码分割（见 layouts/partials/helpers/script-bundle.html）：
+      # 开启的功能打成独立 chunk，页面里真有对应内容时才下载（mermaid / KaTeX / TOC）；
+      # 关闭的功能在构建期直接被裁掉。本站没有博文/笔记内容（blog、notes 都是关的）。
       # 将来如果要写带公式、代码块、流程图、PDF、视频的页面，把对应项改回 true 即可。
 
       # Enable this to use `embed-pdf` shortcode.

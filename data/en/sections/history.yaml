@@ -56,25 +56,29 @@ experiences:
     Founded in 2006 under the supervision of Prof. Rong Xiong at the College of Control Science and Engineering, Zhejiang University,
     the team works out of the State Key Laboratory of Industrial Control Technology and the ZJU Robotics Education Practice Base
     (the laboratory started its robot soccer programme in 2000 and first entered the RoboCup World Cup in 2003). Members come from
-    control, computer science, mechanical, information and biomedical engineering. Everything was built in-house — mechanics,
-    electronics, motor drives, motion control, vision and behaviour planning: 20 degrees of freedom, 58–70 cm tall and about 4 kg,
-    joints evolving from RX-28 / RX-64 to DYNAMIXEL MX-28 / MX-64 / MX-106, on-board computing from an Intel Atom Z530 and Core i5/i7
-    up to NVIDIA Jetson TX1 / TX2 and Orin NX, and motion control moving from a mature ZMP preview controller towards MPC, with a
-    reinforcement learning framework first set up in 2025.
+    control, computer science, mechanical, information and biomedical engineering. Mechanics, electronics, motor drives, motion control,
+    vision and behaviour planning are all built in-house: 20 degrees of freedom, 58–70 cm tall and about 4 kg; joints moved from
+    RX-28 / RX-64 to DYNAMIXEL MX-28 / MX-64 / MX-106, on-board computing from Intel Atom Z530 and Core i5/i7 to NVIDIA Jetson TX1 / TX2
+    and Orin NX; motion control changed from ZMP preview control to MPC, with a reinforcement learning framework set up from 2025.
   events:
-  - time: "2007 / 2009 / 2010"
-    text: Won the humanoid KidSize title at the China Robot Competition & RoboCup Open; the 2010 title was defended with a perfect record, 25 goals scored and none conceded.
+  - time: "2007"
+    text: First humanoid KidSize title at the China Robot Competition & RoboCup Open.
+  - time: "2009"
+    text: Quarter-finals at RoboCup in Graz, then China's best result in the humanoid league.
+    url: http://www.news.zju.edu.cn/2009/0714/c758a62756/page.htm
+  - time: "2010"
+    text: Defended the China Robot Competition & RoboCup Open humanoid title with a perfect record, 25 goals scored and none conceded.
     url: https://www.zju.edu.cn/2010/0728/c41533a62885/page.htm
   - time: "2013"
     text: Third place at RoboCup in Eindhoven, the team's first World Cup podium. The robot of that year was 58 cm / 4 kg / 20 DoF, using RX-28 and RX-64 servos with an Intel Atom Z530.
   - time: "2014 – 2017"
-    text: Joints switched to the DYNAMIXEL MX series and on-board computers to Intel Core i5/i7; runner-up at RoboCup in both 2016 and 2017, plus the 2017 Iran Open title (4:2 against MRL-HSL in the final).
+    text: Joints switched to the DYNAMIXEL MX series and on-board computers to Intel Core i5/i7; runner-up at RoboCup in both 2016 and 2017, plus the 2017 Iran Open title.
   - time: "2016"
     text: Team website and GitHub organisation went live, with networking and communication modules released publicly.
   - time: "2018"
     text: Computing moved to NVIDIA Jetson TX1/TX2 and the camera to an OmniVision OV2710, robots 62–70 cm tall; fourth place at RoboCup (Montréal) and second in the Drop-In competition.
   - time: "2019"
-    text: Runner-up at RoboCup (Sydney, 0:1 against Rhoban in the final) and at the German Open; released open-source examples for colour segmentation and white-balance calibration.
+    text: Runner-up at RoboCup (Sydney, losing the final to Rhoban) and at the German Open; released open-source examples for colour segmentation and white-balance calibration.
   - time: "2020"
     text: Won the humanoid division of the RoboCup China Open, 7:0 in the final without conceding a single goal — a double title together with ZJUNlict.
     url: http://www.cse.zju.edu.cn/2020/1120/c39283a2714518/page.htm
@@ -88,9 +92,8 @@ experiences:
 - name: Open-Source Milestone
   time: December 2025
   overview: 
-    The team decided to open-source its complete match software, so that new humanoid teams at Chinese universities no longer have to
-    build a whole system from scratch — lowering the barrier to entry. It is the first time the twenty-year "our own robots, our own
-    software" stack has been opened up as a whole.
+    In December 2025 the team open-sourced its complete match software on GitHub; new humanoid teams at Chinese universities can reuse it
+    instead of building a whole system from scratch.
 
 # The start date of the Booster K1 stage is based on team-internal information.
 # Adjust `time` if the date differs.
@@ -102,8 +105,8 @@ experiences:
   time: 2026 – present
   overview: >
     From the 2026 season the team competes on the Booster K1: about 95 cm tall, 19.5 kg and 22 degrees of freedom, listed in the HSL 2026
-    rule book among the platforms for the Middle division (up to 125 cm / 25 kg). Walking, kicking and getting up after a fall are now trained
-    with reinforcement learning, and the tactics were adapted to the new 2026 rules.
+    rule book among the platforms for the Middle division (up to 125 cm / 25 kg). Walking, kicking and getting up after a fall are trained
+    with reinforcement learning, and tactics were adapted to the 2026 rules.
   events:
   - time: "2026"
     text: Switched to Booster K1 as the competition platform; Booster Robotics became a team sponsor.

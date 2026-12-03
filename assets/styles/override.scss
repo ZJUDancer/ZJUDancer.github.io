@@ -1,5 +1,13 @@
 // ZJUDancer custom overrides
 
+// FontAwesome 图标改用 webfont CSS 渲染（含 solid/regular/brands 与 v4 兼容）。
+// 主题原本在 JS 里引 FA 的 SVG-with-JS 版，生产构建下其 bootstrap 会静默
+// 失败导致图标不渲染，且体积大；项目已在 assets/scripts/application.js
+// 里去掉该 JS 导入，图标完全由这里的 CSS + webfonts 提供。
+// 注意必须引预编译 css（字面 url 才能被 Hugo 重写并发布 webfonts）；
+// 引 scss 源文件时字体路径是插值拼接，Hugo 不会发布字体文件。
+@import '@fortawesome/fontawesome-free/css/all';
+
 // Homepage author avatar: remove the frame (padding + background color)
 // and keep the image as a sharp square (no border radius).
 .home {
@@ -322,16 +330,91 @@ html[data-theme='dark'] {
     }
   }
 
+  // 单列左轴时间轴：左列小圆点 + 竖线，右列卡片占满剩余宽度。
+  .history-list {
+    margin-top: 1.5rem;
+  }
+
+  .history-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    gap: 0 1rem;
+    padding-bottom: 2.25rem;
+
+    // 竖线贯穿整行并探入下一行开头，保证行与行之间不断线
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.4rem;
+      bottom: -0.4rem;
+      left: calc(1.375rem - 1px);
+      border-left: 2px solid rgba(get-light-color('accent-color'), 0.35);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+
+      &::before {
+        bottom: auto;
+        height: 0.5rem;
+      }
+    }
+  }
+
+  .history-dot {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 0.85rem;
+    height: 0.85rem;
+    margin: 0.4rem auto 0;
+    border-radius: 50%;
+    background-color: get-light-color('accent-color');
+    box-shadow: 0 0 0 4px get-light-color('bg-primary');
+  }
+
+  // 关键节点：年份列 + 内容列；来源图标跟在年份后面，不会单独换行
+  .history-events {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+
+    li {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: 0 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+  }
+
   .history-event-time {
-    margin-right: 0.35rem;
     font-weight: 600;
     white-space: nowrap;
+    color: get-light-color('accent-color');
   }
 
   .history-event-source {
     margin-left: 0.35rem;
     font-size: 0.7rem;
     opacity: 0.7;
+  }
+
+  @include media('<=medium') {
+    .history-row {
+      grid-template-columns: 1.5rem 1fr;
+      gap: 0 0.6rem;
+
+      &::before {
+        left: calc(0.75rem - 1px);
+      }
+    }
+
+    .history-events li {
+      grid-template-columns: 5.2rem 1fr;
+      gap: 0 0.5rem;
+      font-size: 0.92rem;
+    }
   }
 
   // 「平台」/「型号」后面的冒号：中文页面用全角，英文页面用半角
@@ -357,6 +440,19 @@ html[data-theme='dark'] {
   .experiences-section {
     .history-tag {
       border-color: rgba(get-dark-color('muted-text-color'), 0.5);
+    }
+
+    .history-row::before {
+      border-left-color: rgba(get-dark-color('accent-color'), 0.4);
+    }
+
+    .history-dot {
+      background-color: get-dark-color('accent-color');
+      box-shadow: 0 0 0 4px get-dark-color('bg-primary');
+    }
+
+    .history-event-time {
+      color: get-dark-color('accent-color');
     }
   }
 }
@@ -395,731 +491,86 @@ body.type-media {
   }
 }
 
-// 媒体时间轴（/media/）：按年份分组，每一条左侧是日期和轴线，右侧是有图/无图卡片。
-// 有图时用真实报道或现场照片；没有图时用来源首字 + 类型图标组成卡面，避免留白。
+// 媒体（/media/）：与获奖记录同一套统计表语言——类型筛选栏 + 总计 + 表格。
+// 外层 wrapper 同时挂 .accomplishments-section，复用其筛选/表格/总计样式（含深色）。
+// 这里只补媒体自己的差异：频道入口、缩略图、类型列与列宽。
 .media-section {
-  .media-intro {
-    max-width: 48rem;
-    margin: 0.5rem auto 0;
-    opacity: 0.85;
+  .media-channels-head {
+    margin: 1.25rem auto 0.6rem;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.75;
+
+    strong {
+      font-weight: 700;
+    }
   }
 
   .media-channels {
-    max-width: 62rem;
-    margin: 1.75rem auto 0;
-  }
-
-  .media-channels-head {
-    display: flex;
-    gap: 1.25rem;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 0.85rem;
-
-    h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: get-light-color('text-color');
-    }
-
-    p {
-      margin: 0;
-      font-size: 0.8rem;
-      color: rgba(get-light-color('text-color'), 0.62);
-      text-align: right;
-    }
-  }
-
-  .media-channel-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.9rem;
-  }
-
-  .media-channel-card {
-    --media-channel: get-light-color('accent-color');
-    position: relative;
-    display: flex;
-    gap: 0.9rem;
-    align-items: center;
-    min-width: 0;
-    padding: 1rem 1.05rem;
-    overflow: hidden;
-    color: get-light-color('text-color');
-    text-decoration: none;
-    background-color: get-light-color('bg-primary');
-    border: 1px solid rgba(get-light-color('accent-color'), 0.16);
-    border-radius: 16px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
-
-    &::before {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 4px;
-      content: '';
-      background-color: var(--media-channel);
-    }
-
-    &::after {
-      position: absolute;
-      top: -4.5rem;
-      right: -3.5rem;
-      width: 9rem;
-      height: 9rem;
-      content: '';
-      background-color: var(--media-channel);
-      border-radius: 50%;
-      opacity: 0.08;
-      pointer-events: none;
-    }
-
-    &:hover,
-    &:focus {
-      color: get-light-color('text-color');
-      text-decoration: none;
-      border-color: var(--media-channel);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.11);
-      transform: translateY(-2px);
-
-      .media-channel-name {
-        color: var(--media-channel);
-      }
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--media-channel);
-      outline-offset: 2px;
-    }
-  }
-
-  .media-channel-card--bilibili {
-    --media-channel: #fb7299;
-  }
-
-  .media-channel-card--youtube {
-    --media-channel: #ff0033;
-  }
-
-  .media-channel-icon {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    flex: 0 0 auto;
-    width: 2.85rem;
-    height: 2.85rem;
-    place-items: center;
-    font-size: 1.3rem;
-    color: #fff;
-    background-color: var(--media-channel);
-    border-radius: 12px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.13);
-  }
-
-  .media-channel-body {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    gap: 0.12rem;
-    min-width: 0;
-  }
-
-  .media-channel-platform {
-    display: inline-flex;
-    gap: 0.3rem;
-    align-items: center;
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--media-channel);
-    text-transform: uppercase;
-
-    i {
-      font-size: 0.58rem;
-    }
-  }
-
-  .media-channel-name {
-    overflow: hidden;
-    font-size: 0.98rem;
-    font-weight: 700;
-    line-height: 1.35;
-    color: get-light-color('text-color');
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    transition: color 0.16s ease;
-  }
-
-  .media-channel-desc {
-    overflow: hidden;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    color: rgba(get-light-color('text-color'), 0.68);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .media-channel-cta {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    flex: 0 0 auto;
-    gap: 0.35rem;
-    align-items: center;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--media-channel);
-    white-space: nowrap;
-
-    i {
-      font-size: 0.62rem;
-    }
-  }
-
-  .media-toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
-    align-items: center;
     justify-content: center;
-    margin-top: 1.15rem;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
   }
 
-  .media-toolbar-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: rgba(get-light-color('text-color'), 0.55);
+  .media-channel-pill {
+    text-decoration: none;
   }
 
-  .media-view-switch {
-    display: inline-flex;
-    gap: 0.2rem;
-    padding: 0.22rem;
-    background-color: rgba(get-light-color('accent-color'), 0.07);
-    border: 1px solid rgba(get-light-color('accent-color'), 0.15);
-    border-radius: 999px;
-  }
-
-  .media-view-toggle {
-    display: inline-flex;
-    gap: 0.4rem;
-    align-items: center;
-    padding: 0.4rem 0.8rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: rgba(get-light-color('text-color'), 0.66);
-    background: transparent;
-    border: 0;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-
-    i {
-      font-size: 0.72rem;
-    }
-
-    &:hover {
-      color: get-light-color('accent-color');
-    }
-
-    &:focus-visible {
-      outline: 2px solid get-light-color('accent-color');
-      outline-offset: 2px;
-    }
-
-    &.is-active {
-      color: get-light-color('accent-color');
-      background-color: get-light-color('bg-primary');
-      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
-    }
-  }
-
-  .media-year {
-    margin-top: 2.5rem;
-  }
-
-  .media-year-title {
+  // 报道列统一为「固定图槽 + 标题」的横排：有图放照片，无图放同尺寸的类型图标浅底块，
+  // 保证每行标题起点一致、缩略图不再和换行标题混排。
+  .media-entry-cell {
     display: flex;
-    gap: 1rem;
     align-items: center;
-    margin: 0 0 1.25rem;
-    font-size: 1.7rem;
-    color: get-light-color('accent-color');
+    gap: 0.6rem;
 
-    &::after {
+    > a {
       flex: 1 1 auto;
-      height: 1px;
-      content: '';
-      background-color: rgba(get-light-color('accent-color'), 0.2);
+      min-width: 0;
     }
   }
 
-  .media-timeline {
-    position: relative;
-
-    &::before {
-      position: absolute;
-      top: 0.75rem;
-      bottom: 0.75rem;
-      left: 5.75rem;
-      width: 2px;
-      content: '';
-      background-color: rgba(get-light-color('accent-color'), 0.2);
-    }
+  .media-thumb-sm {
+    flex: 0 0 auto;
+    width: 4.5rem;
+    height: 2.8rem;
+    object-fit: cover;
+    border-radius: 0.4rem;
   }
 
-  .media-entry {
-    position: relative;
-    display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
-    gap: 1.5rem;
-    padding-bottom: 1.15rem;
-
-    &::before {
-      position: absolute;
-      top: 1rem;
-      left: 5.75rem;
-      z-index: 1;
-      width: 11px;
-      height: 11px;
-      content: '';
-      background-color: get-light-color('accent-color');
-      border-radius: 50%;
-      box-shadow: 0 0 0 4px get-light-color('bg-primary');
-      transform: translateX(-50%);
-    }
-  }
-
-  .media-date {
-    padding-top: 0.9rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: rgba(get-light-color('text-color'), 0.65);
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  .media-card {
-    display: grid;
-    grid-template-columns: 13.5rem minmax(0, 1fr);
-    gap: 1.25rem;
-    padding: 0.7rem;
-    color: get-light-color('text-color');
-    text-decoration: none;
-    background-color: get-light-color('bg-primary');
-    border: 1px solid rgba(get-light-color('accent-color'), 0.14);
-    border-radius: 14px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-
-    &:hover,
-    &:focus {
-      color: get-light-color('text-color');
-      text-decoration: none;
-      border-color: rgba(get-light-color('accent-color'), 0.42);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.11);
-      transform: translateY(-2px);
-
-      .media-title {
-        color: get-light-color('accent-color');
-      }
-    }
-
-    &:focus-visible {
-      outline: 2px solid get-light-color('accent-color');
-      outline-offset: 2px;
-    }
-  }
-
-  .media-thumb {
-    min-height: 8.5rem;
-    overflow: hidden;
-    background-color: rgba(get-light-color('accent-color'), 0.07);
-    border-radius: 10px;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-
-  .media-thumb-placeholder {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+  .media-thumb-ph {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
-    color: get-light-color('text-over-accent-color');
-    text-align: center;
-    background-image: linear-gradient(
-      135deg,
-      get-light-color('accent-color'),
-      rgba(get-light-color('accent-color'), 0.68)
-    );
-  }
-
-  .media-placeholder-mark {
-    font-size: 2.4rem;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .media-placeholder-icon {
-    margin-top: 0.2rem;
-    font-size: 1rem;
-    opacity: 0.85;
-  }
-
-  .media-placeholder-kind {
-    margin-top: 0.1rem;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    opacity: 0.9;
-  }
-
-  .media-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-    padding: 0.15rem 0.35rem 0.15rem 0;
-  }
-
-  .media-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    align-items: center;
-    margin-bottom: 0.45rem;
-  }
-
-  .media-source {
-    font-size: 0.76rem;
-    color: rgba(get-light-color('text-color'), 0.65);
+    font-size: 0.95rem;
+    color: rgba(get-light-color('muted-text-color'), 0.75);
+    background-color: rgba(get-light-color('muted-text-color'), 0.14);
   }
 
   .media-kind {
-    padding: 0.08rem 0.5rem;
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: get-light-color('accent-color');
-    background-color: rgba(get-light-color('accent-color'), 0.09);
-    border-radius: 999px;
-  }
-
-  .media-title {
-    margin: 0 0 0.42rem;
-    font-size: 1.08rem;
-    line-height: 1.35;
-    transition: color 0.15s ease;
-  }
-
-  .media-summary {
-    margin: 0 0 0.55rem;
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: rgba(get-light-color('text-color'), 0.8);
-  }
-
-  .media-link {
     display: inline-flex;
-    gap: 0.35rem;
     align-items: center;
-    font-size: 0.78rem;
-    font-weight: 600;
+    gap: 0.4rem;
+    white-space: nowrap;
     color: get-light-color('accent-color');
-
-    i {
-      font-size: 0.68rem;
-    }
   }
 
-  // 只看封面：把时间轴收成按年份分组的封面网格，标题压在封面底部，
-  // 不再显示日期、摘要和「阅读原文」，适合快速扫一遍所有影像。
-  &[data-media-view='cover'] {
-    .media-timeline {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-      gap: 1rem;
-
-      &::before {
-        display: none;
-      }
+  .awards-table {
+    .col-date {
+      width: 10%;
     }
 
-    .media-entry {
-      display: block;
-      padding-bottom: 0;
-
-      &::before {
-        display: none;
-      }
+    .col-title {
+      width: 46%;
     }
 
-    .media-date {
-      display: none;
+    .col-kind {
+      width: 12%;
     }
 
-    .media-card {
-      position: relative;
-      display: block;
-      height: 100%;
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .media-thumb {
-      min-height: 0;
-      aspect-ratio: 4 / 3;
-      border-radius: 0;
-
-      img {
-        position: absolute;
-        inset: 0;
-      }
-    }
-
-    .media-content {
-      position: absolute;
-      inset: auto 0 0;
-      display: block;
-      padding: 2.6rem 0.85rem 0.7rem;
-      color: #fff;
-      pointer-events: none;
-      background-image: linear-gradient(
-        to top,
-        rgba(8, 15, 25, 0.82),
-        rgba(8, 15, 25, 0.26) 58%,
-        transparent
-      );
-    }
-
-    .media-meta,
-    .media-summary,
-    .media-link {
-      display: none;
-    }
-
-    .media-title {
-      margin: 0;
-      font-size: 0.92rem;
-      line-height: 1.4;
-      color: #fff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      overflow: hidden;
-    }
-
-    .media-card:hover,
-    .media-card:focus {
-      .media-title {
-        color: #fff;
-      }
-    }
-
-    .media-placeholder-mark {
-      font-size: 1.9rem;
-    }
-  }
-
-  @media (max-width: 991.98px) {
-    .media-card {
-      grid-template-columns: 11rem minmax(0, 1fr);
-    }
-  }
-
-  @media (max-width: 767.98px) {
-    .media-channels {
-      margin-top: 1.35rem;
-    }
-
-    .media-channels-head {
-      display: block;
-
-      p {
-        margin-top: 0.25rem;
-        text-align: left;
-      }
-    }
-
-    .media-channel-grid {
-      grid-template-columns: 1fr;
-      gap: 0.7rem;
-    }
-
-    .media-timeline::before,
-    .media-entry::before {
-      display: none;
-    }
-
-    .media-entry {
-      display: block;
-      padding-bottom: 1.25rem;
-    }
-
-    .media-date {
-      display: block;
-      padding: 0 0 0.35rem 0.2rem;
-      text-align: left;
-    }
-
-    .media-card {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
-
-    .media-thumb {
-      min-height: 0;
-      aspect-ratio: 16 / 7;
-    }
-
-    .media-content {
-      padding: 0 0.35rem 0.35rem;
-    }
-  }
-
-  @media (max-width: 575.98px) {
-    .media-channel-card {
-      gap: 0.75rem;
-      padding: 0.85rem 0.9rem;
-    }
-
-    .media-channel-cta {
-      display: none;
-    }
-
-    .media-channel-name {
-      font-size: 0.92rem;
-    }
-
-    &[data-media-view='cover'] {
-      .media-timeline {
-        grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-        gap: 0.65rem;
-      }
-
-      .media-content {
-        padding: 1.8rem 0.55rem 0.5rem;
-      }
-
-      .media-title {
-        font-size: 0.78rem;
-      }
-    }
-  }
-}
-
-html[data-theme='dark'] {
-  .media-section {
-    .media-channels-head {
-      h2 {
-        color: get-dark-color('text-color');
-      }
-
-      p {
-        color: rgba(get-dark-color('text-color'), 0.66);
-      }
-    }
-
-    .media-channel-card {
-      color: get-dark-color('text-color');
-      background-color: get-dark-color('bg-primary');
-      border-color: rgba(get-dark-color('accent-color'), 0.22);
-
-      &:hover,
-      &:focus {
-        color: get-dark-color('text-color');
-      }
-    }
-
-    .media-channel-name {
-      color: get-dark-color('text-color');
-    }
-
-    .media-channel-desc {
-      color: rgba(get-dark-color('text-color'), 0.7);
-    }
-
-    .media-toolbar-label {
-      color: rgba(get-dark-color('text-color'), 0.58);
-    }
-
-    .media-view-switch {
-      background-color: rgba(get-dark-color('accent-color'), 0.12);
-      border-color: rgba(get-dark-color('accent-color'), 0.24);
-    }
-
-    .media-view-toggle {
-      color: rgba(get-dark-color('text-color'), 0.7);
-
-      &:hover {
-        color: get-dark-color('accent-color');
-      }
-
-      &.is-active {
-        color: #67e8f9;
-        background-color: rgba(get-dark-color('accent-color'), 0.22);
-        box-shadow: inset 0 0 0 1px rgba(103, 232, 249, 0.3);
-      }
-    }
-
-    .media-year-title {
-      color: get-dark-color('accent-color');
-
-      &::after {
-        background-color: rgba(get-dark-color('accent-color'), 0.28);
-      }
-    }
-
-    .media-timeline::before {
-      background-color: rgba(get-dark-color('accent-color'), 0.28);
-    }
-
-    .media-entry::before {
-      background-color: get-dark-color('accent-color');
-      box-shadow: 0 0 0 4px get-dark-color('bg-primary');
-    }
-
-    .media-date,
-    .media-source {
-      color: rgba(get-dark-color('text-color'), 0.66);
-    }
-
-    .media-card {
-      color: get-dark-color('text-color');
-      background-color: get-dark-color('bg-primary');
-      border-color: rgba(get-dark-color('accent-color'), 0.22);
-
-      &:hover,
-      &:focus {
-        color: get-dark-color('text-color');
-
-        .media-title {
-          color: get-dark-color('accent-color');
-        }
-      }
-    }
-
-    .media-kind {
-      color: get-dark-color('accent-color');
-      background-color: rgba(get-dark-color('accent-color'), 0.12);
-    }
-
-    .media-summary {
-      color: rgba(get-dark-color('text-color'), 0.82);
-    }
-
-    .media-link {
-      color: get-dark-color('accent-color');
+    .col-summary {
+      width: 32%;
     }
   }
 }
@@ -1299,15 +750,15 @@ html[data-theme='dark'] {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    border-radius: 18px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    border-radius: 8px;
+    border: 1px solid rgba(get-light-color('muted-text-color'), 0.35);
   }
 
   figcaption {
-    margin-top: 0.65rem;
-    font-size: 0.78rem;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
     color: rgba(get-light-color('text-color'), 0.6);
-    text-align: center;
+    text-align: left;
   }
 
   @media (max-width: 767.98px) {
@@ -1315,7 +766,7 @@ html[data-theme='dark'] {
     padding: 0 0.5rem;
 
     img {
-      border-radius: 14px;
+      border-radius: 6px;
     }
   }
 }
@@ -1323,7 +774,7 @@ html[data-theme='dark'] {
 html[data-theme='dark'] {
   .team-hero {
     img {
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      border-color: rgba(get-dark-color('muted-text-color'), 0.4);
     }
 
     figcaption {
@@ -1363,127 +814,69 @@ html[data-theme='dark'] {
   }
 }
 
-// 队伍成员：先列队长，再把队员按组别做成并列卡片、组内按年级分组。
-// 桌面五组一排，窄屏依次降到三列、两列、单列；名字用小号两列排布。
-// 卡片、圆角、阴影与强调色沿用主题的写法。
+// 队伍成员：编辑式名单——队长单独一行，各组左对齐文本块，组内按年级把名字
+// 用、连成自然段落；不用居中胶囊标签、彩色大卡底和两列名字网格。
 .team-roster-section {
-  .roster-card {
-    padding: 1.5rem 1.5rem 1.75rem;
-    background-color: rgba(get-light-color('accent-color'), 0.06);
-    border: 1px solid rgba(get-light-color('accent-color'), 0.14);
-    border-radius: 14px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-    // 标签、名字、网格统一居中
-    text-align: center;
-  }
-
-  // 两个分组之间用一条淡分隔线断开，免得队长和队员糊成一段
-  .roster-block + .roster-block {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(get-light-color('accent-color'), 0.14);
-  }
-
-  .roster-label {
-    display: inline-block;
-    padding: 0.28rem 1rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: get-light-color('text-over-accent-color');
-    background-color: get-light-color('accent-color');
-    border-radius: 999px;
-  }
-
-  .roster-leaders {
-    margin: 0.75rem 0 0;
+  .roster-leader-line {
+    margin: 0 0 1.75rem;
     font-size: 1.05rem;
-    font-weight: 600;
-    // 卡片上的居中靠继承，这里再写一遍，免得以后主题改标题类元素时又把队长名字挤到左边
-    text-align: center;
+
+    .roster-label {
+      margin-right: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: rgba(get-light-color('text-color'), 0.6);
+    }
+
+    strong {
+      font-weight: 700;
+    }
   }
 
   .roster-groups {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
   }
 
-  // 每个工作组是一张浅色卡片，五组在桌面上并列
   .roster-group {
     min-width: 0;
-    padding: 1rem 0.75rem 1.1rem;
-    background-color: get-light-color('bg-primary');
-    border: 1px solid rgba(get-light-color('accent-color'), 0.16);
-    border-radius: 12px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   }
 
   .roster-group-title {
-    display: inline-block;
-    margin: 0 0 0.85rem;
-    padding: 0.12rem 0.6rem;
-    font-size: 0.72rem;
-    font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: 0.03em;
-    color: get-light-color('text-over-accent-color');
-    background-color: get-light-color('accent-color');
-    border-radius: 999px;
-    white-space: nowrap;
+    margin: 0 0 0.9rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: get-light-color('accent-color');
+
+    .roster-group-count {
+      margin-left: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(get-light-color('text-color'), 0.55);
+    }
   }
 
   .roster-year + .roster-year {
-    margin-top: 0.95rem;
-    padding-top: 0.95rem;
+    margin-top: 0.8rem;
   }
 
-  // 年级比组名稍大，并用两侧细线把层级区分出来
   .roster-year-title {
-    display: flex;
-    gap: 0.45rem;
-    align-items: center;
-    margin: 0 0 0.55rem;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: get-light-color('accent-color');
-
-    &::before,
-    &::after {
-      flex: 1 1 auto;
-      height: 1px;
-      content: '';
-      background-color: rgba(get-light-color('accent-color'), 0.22);
-    }
+    margin: 0 0 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(get-light-color('text-color'), 0.6);
   }
 
-  // 名字用两列小字排布；人数不足一行时整体居中。
   .roster-members {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35rem 0.25rem;
     margin: 0;
-    padding: 0;
-    list-style: none;
-
-    li {
-      flex: 0 0 calc(50% - 0.125rem);
-      padding: 0;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      overflow-wrap: anywhere;
-    }
+    font-size: 0.95rem;
+    line-height: 1.9;
   }
 
-  @media (max-width: 1199.98px) {
-    .roster-groups {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 767.98px) {
+  @media (max-width: 991.98px) {
     .roster-groups {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1492,33 +885,27 @@ html[data-theme='dark'] {
   @media (max-width: 575.98px) {
     .roster-groups {
       grid-template-columns: 1fr;
+      gap: 1.5rem;
     }
   }
 }
 
 html[data-theme='dark'] {
   .team-roster-section {
-    .roster-card {
-      background-color: rgba(get-dark-color('accent-color'), 0.12);
-      border-color: rgba(get-dark-color('accent-color'), 0.22);
+    .roster-leader-line .roster-label {
+      color: rgba(get-dark-color('text-color'), 0.65);
     }
 
-    .roster-block + .roster-block {
-      border-top-color: rgba(get-dark-color('accent-color'), 0.22);
-    }
+    .roster-group-title {
+      color: get-dark-color('accent-color');
 
-    .roster-group {
-      background-color: get-dark-color('bg-primary');
-      border-color: rgba(get-dark-color('accent-color'), 0.22);
+      .roster-group-count {
+        color: rgba(get-dark-color('text-color'), 0.6);
+      }
     }
 
     .roster-year-title {
-      color: get-dark-color('accent-color');
-
-      &::before,
-      &::after {
-        background-color: rgba(get-dark-color('accent-color'), 0.3);
-      }
+      color: rgba(get-dark-color('text-color'), 0.65);
     }
   }
 }
@@ -1950,6 +1337,19 @@ html[data-theme='dark'] {
 
     .docs-nav li a {
       color: rgba(get-dark-color('text-color'), 0.9);
+    }
+  }
+}
+
+html[data-theme='dark'] {
+  .media-section {
+    .media-kind {
+      color: get-dark-color('accent-color');
+    }
+
+    .media-thumb-ph {
+      color: rgba(get-dark-color('muted-text-color'), 0.8);
+      background-color: rgba(get-dark-color('muted-text-color'), 0.16);
     }
   }
 }

@@ -20,6 +20,17 @@
     <!-- import common headers -->
     {{- partial "header.html" . -}}
     {{- partial "opengraph.html" . -}}
+
+    {{/* 预加载首页背景第一张图：CSS background-image 不会被预加载扫描器发现，
+         这里按 sections/home.html 相同的断点与处理参数显式 preload，改善 LCP。
+         只预加载底板那张，轮播的后续图片由 CSS 动画自然触发加载。 */}}
+    {{ with site.Params.backgrounds }}
+      {{ with resources.Get (index . 0) }}
+    <link rel="preload" as="image" media="(max-width: 480px)" href="{{ (.Resize "480x webp q70").RelPermalink }}" />
+    <link rel="preload" as="image" media="(min-width: 481px) and (max-width: 800px)" href="{{ (.Resize "800x webp q70").RelPermalink }}" />
+    <link rel="preload" as="image" media="(min-width: 801px)" href="{{ (.Resize "1200x webp q70").RelPermalink }}" />
+      {{ end }}
+    {{ end }}
     
     <!--================= add analytics if enabled =========================-->
     {{- partial "analytics.html" . -}}

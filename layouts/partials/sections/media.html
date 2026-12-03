@@ -1,14 +1,13 @@
-{{/* 媒体时间轴：按年份分组，每条报道显示日期、来源、类型、标题和摘要。
-     顶部按钮可在「展开细节」和「只看封面」两种视图之间切换，选择会记在 localStorage。
-     有图时显示缩略图；没有图片时用来源首字 + 类型图标组成一个图形卡面。
-     数据见 data/<语言>/sections/media.yaml。 */}}
+{{/* 媒体（/media/）：与获奖记录同一套设计语言——类型筛选栏 + 总计 + 统计表，按时间倒序。
+     外层 wrapper 同时挂 .accomplishments-section，复用其筛选/表格/总计样式（含深色主题）。
+     频道入口做成与筛选按钮同形的胶囊链接；有配图的报道在标题前显示小缩略图。
+     数据见 data/<语言>/sections/media.yaml；years 与组内 items 均按时间倒序书写，直接顺序展开。 */}}
 {{ $sectionID := replace (lower .section.name) " " "-" }}
 {{ if .section.id }}
   {{ $sectionID = .section.id }}
 {{ end }}
 
 {{ $categories := .categories }}
-{{ $labels := .labels }}
 {{ $icons := dict
   "competition" "fa-solid fa-trophy"
   "team" "fa-solid fa-users"
@@ -16,164 +15,174 @@
   "video" "fa-solid fa-video"
 }}
 
-<div class="container-fluid anchor pb-5 media-section" data-media-view="detail">
+{{ $items := slice }}
+{{ range .years }}
+  {{ $year := .year }}
+  {{ range .items }}
+    {{ $items = $items | append (merge . (dict "year" $year)) }}
+  {{ end }}
+{{ end }}
+
+<div class="container-fluid anchor pb-5 accomplishments-section media-section">
   <h1 class="text-center"><span id="{{ $sectionID }}"></span>{{ .section.name }}</h1>
 
   <div class="container">
     {{ with .intro }}
-      <div class="media-intro text-center">{{ . | markdownify }}</div>
+      <p class="awards-intro text-center">{{ . | markdownify }}</p>
     {{ end }}
 
     {{ with .channels }}
-      <section class="media-channels" aria-labelledby="media-channels-title">
-        <div class="media-channels-head">
-          <h2 id="media-channels-title">{{ .title }}</h2>
-          <p>{{ .intro }}</p>
-        </div>
-        <div class="media-channel-grid">
-          {{ range .items }}
-            <a class="media-channel-card media-channel-card--{{ .tone }}" href="{{ .url }}" target="_blank" rel="noopener">
-              <span class="media-channel-icon">
-                <i class="{{ .icon }}" aria-hidden="true"></i>
-              </span>
-              <span class="media-channel-body">
-                <span class="media-channel-platform">
-                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>{{ .platform }}
-                </span>
-                <span class="media-channel-name">{{ .handle }}</span>
-                <span class="media-channel-desc">{{ .description }}</span>
-              </span>
-              <span class="media-channel-cta">
-                {{ $labels.visitChannel }}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-              </span>
-            </a>
-          {{ end }}
-        </div>
-      </section>
+      <p class="media-channels-head"><strong>{{ .title }}</strong>　{{ .intro }}</p>
+      <div class="media-channels">
+        {{ range .items }}
+          <a class="award-filter-btn media-channel-pill" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .description }}">
+            <i class="{{ .icon }}" aria-hidden="true"></i>
+            <span class="award-filter-name">{{ .platform }} · {{ .handle }}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square award-link-icon" aria-hidden="true"></i>
+          </a>
+        {{ end }}
+      </div>
     {{ end }}
 
-    <div class="media-toolbar">
-      <span class="media-toolbar-label">{{ $labels.viewLabel }}</span>
-      <div class="media-view-switch" role="group" aria-label="{{ $labels.viewLabel }}">
-        <button type="button" class="media-view-toggle is-active" data-media-view="detail" aria-pressed="true">
-          <i class="fa-solid fa-list-ul" aria-hidden="true"></i><span>{{ $labels.viewDetail }}</span>
-        </button>
-        <button type="button" class="media-view-toggle" data-media-view="cover" aria-pressed="false">
-          <i class="fa-solid fa-images" aria-hidden="true"></i><span>{{ $labels.viewCover }}</span>
-        </button>
-      </div>
+    {{/* 报道类型筛选栏：默认全部；按钮上的数字是该类型的报道条数。 */}}
+    <div class="awards-filter" role="group" aria-label="{{ .section.name }}">
+      <button type="button" class="award-filter-btn is-active" data-filter="all" aria-pressed="true">
+        <span class="award-filter-name">{{ .labels.all }}</span>
+        <span class="award-filter-count">{{ len $items }}</span>
+      </button>
+      {{ range $kind, $name := $categories }}
+        {{ $rows := where $items "kind" $kind }}
+        {{ if gt (len $rows) 0 }}
+          <button type="button" class="award-filter-btn" data-filter="{{ $kind }}" aria-pressed="false">
+            <span class="award-filter-name">{{ $name }}</span>
+            <span class="award-filter-count">{{ len $rows }}</span>
+          </button>
+        {{ end }}
+      {{ end }}
     </div>
 
-    {{ range .years }}
-      <section class="media-year">
-        <h2 class="media-year-title">{{ .year }}</h2>
-        <div class="media-timeline">
-          {{ range .items }}
+    {{/* 各类型条数总计；前端筛选时由 JS 重算。 */}}
+    <div class="awards-summary">
+      {{ range $kind, $name := $categories }}
+        {{ $n := len (where $items "kind" $kind) }}
+        {{ if gt $n 0 }}
+          <span class="award-total" data-media-row="{{ $kind }}">
+            <i class="{{ index $icons $kind }}" aria-hidden="true"></i>
+            <span class="award-label">{{ $name }}</span>
+            <strong class="award-count" data-media-count="{{ $kind }}">{{ $n }}</strong>
+          </span>
+        {{ end }}
+      {{ end }}
+      <span class="award-total award-total-all">
+        <span class="award-label">{{ .labels.total }}</span>
+        <strong class="award-count" data-media-count="total">{{ len $items }}</strong>
+      </span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="awards-table media-table">
+        <thead>
+          <tr>
+            <th scope="col" class="col-date">{{ .labels.date }}</th>
+            <th scope="col" class="col-title">{{ .labels.title }}</th>
+            <th scope="col" class="col-kind">{{ .labels.kind }}</th>
+            <th scope="col" class="col-summary">{{ .labels.summary }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $items }}
             {{ $item := . }}
             {{ $image := "" }}
             {{ with $item.image }}
               {{ $image = resources.Get . }}
             {{ end }}
             {{ if and $image (not (or (eq $image.MediaType.SubType "svg") (eq $image.MediaType.SubType "gif"))) }}
-              {{ $image = $image.Fill "720x420 Center webp" }}
+              {{ $image = $image.Fill "160x100 Center webp" }}
             {{ end }}
-            {{ $kindName := index $categories $item.kind | default $item.kind }}
-            {{ $icon := index $icons $item.kind | default "fa-regular fa-newspaper" }}
-
-            <article class="media-entry">
-              <time class="media-date">{{ $item.date }}</time>
-              <a class="media-card" href="{{ $item.url }}" target="_blank" rel="noopener">
-                {{ if $image }}
-                  <div class="media-thumb">
-                    <img src="{{ $image.RelPermalink }}" alt="{{ $item.title }}" loading="lazy" />
-                  </div>
-                {{ else }}
-                  <div class="media-thumb media-thumb-placeholder media-thumb-{{ $item.kind }}">
-                    <span class="media-placeholder-mark">{{ substr $item.source 0 1 }}</span>
-                    <i class="media-placeholder-icon {{ $icon }}" aria-hidden="true"></i>
-                    <span class="media-placeholder-kind">{{ $kindName }}</span>
-                  </div>
-                {{ end }}
-
-                <div class="media-content">
-                  <div class="media-meta">
-                    <span class="media-source">{{ $item.source }}</span>
-                    <span class="media-kind">{{ $kindName }}</span>
-                  </div>
-                  <h3 class="media-title">{{ $item.title }}</h3>
-                  <p class="media-summary">{{ $item.summary }}</p>
-                  <span class="media-link">{{ $labels.read }}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+            <tr data-media-kind="{{ $item.kind }}">
+              <td class="award-date">{{ $item.year }}.{{ $item.date }}</td>
+              <td class="award-competition">
+                <div class="media-entry-cell">
+                  {{ if $image }}
+                    <img class="media-thumb-sm" src="{{ $image.RelPermalink }}" alt="{{ $item.title }}" loading="lazy" />
+                  {{ else }}
+                    <span class="media-thumb-sm media-thumb-ph" aria-hidden="true"><i class="{{ index $icons $item.kind | default "fa-regular fa-newspaper" }}"></i></span>
+                  {{ end }}
+                  <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" title="{{ $item.title }}">{{ $item.title }}<i class="fa-solid fa-arrow-up-right-from-square award-link-icon" aria-hidden="true"></i></a>
                 </div>
-              </a>
-            </article>
+              </td>
+              <td>
+                <span class="media-kind">
+                  <i class="{{ index $icons $item.kind | default "fa-regular fa-newspaper" }}" aria-hidden="true"></i>
+                  <span>{{ index $categories $item.kind | default $item.kind }}</span>
+                </span>
+              </td>
+              <td class="award-note">{{ $item.summary }}</td>
+            </tr>
           {{ end }}
-        </div>
-      </section>
-    {{ end }}
+        </tbody>
+      </table>
+    </div>
   </div>
+
+  <script>
+    (function () {
+      function init(section) {
+        var buttons = Array.prototype.slice.call(section.querySelectorAll('.award-filter-btn[data-filter]'));
+        if (!buttons.length) {
+          return;
+        }
+
+        var rows = Array.prototype.slice.call(section.querySelectorAll('.media-table tbody tr'));
+        var countEls = {};
+        Array.prototype.forEach.call(section.querySelectorAll('[data-media-count]'), function (el) {
+          countEls[el.getAttribute('data-media-count')] = el;
+        });
+
+        function render(filter) {
+          var counts = { total: 0 };
+          rows.forEach(function (row) {
+            var kind = row.getAttribute('data-media-kind');
+            var visible = filter === 'all' || kind === filter;
+            row.hidden = !visible;
+            if (!visible) {
+              return;
+            }
+            counts[kind] = (counts[kind] || 0) + 1;
+            counts.total += 1;
+          });
+
+          Object.keys(countEls).forEach(function (key) {
+            countEls[key].textContent = counts[key] || 0;
+          });
+          Array.prototype.forEach.call(section.querySelectorAll('[data-media-row]'), function (el) {
+            el.hidden = !(counts[el.getAttribute('data-media-row')] || 0);
+          });
+        }
+
+        buttons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            buttons.forEach(function (other) {
+              var active = other === button;
+              other.classList.toggle('is-active', active);
+              other.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            render(button.getAttribute('data-filter') || 'all');
+          });
+        });
+
+        render('all');
+      }
+
+      function boot() {
+        Array.prototype.forEach.call(document.querySelectorAll('.media-section'), init);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
 </div>
-
-<script>
-  (function () {
-    var sections = document.querySelectorAll('.media-section');
-    if (!sections.length) {
-      return;
-    }
-
-    var storageKey = 'zjuedancer-media-view';
-    var allowedViews = ['detail', 'cover'];
-    var savedView = 'detail';
-    var requestedView = '';
-
-    try {
-      requestedView = new URLSearchParams(window.location.search).get('view') || '';
-    } catch (error) {
-      requestedView = '';
-    }
-
-    if (allowedViews.indexOf(requestedView) !== -1) {
-      savedView = requestedView;
-    } else {
-      try {
-        savedView = window.localStorage.getItem(storageKey) || 'detail';
-      } catch (error) {
-        savedView = 'detail';
-      }
-    }
-
-    if (allowedViews.indexOf(savedView) === -1) {
-      savedView = 'detail';
-    }
-
-    Array.prototype.forEach.call(sections, function (section) {
-      if (section.getAttribute('data-media-view-ready') === 'true') {
-        return;
-      }
-      section.setAttribute('data-media-view-ready', 'true');
-
-      var buttons = section.querySelectorAll('.media-view-toggle');
-      var applyView = function (view) {
-        section.setAttribute('data-media-view', view);
-        Array.prototype.forEach.call(buttons, function (button) {
-          var active = button.getAttribute('data-media-view') === view;
-          button.classList.toggle('is-active', active);
-          button.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-      };
-
-      applyView(savedView);
-
-      Array.prototype.forEach.call(buttons, function (button) {
-        button.addEventListener('click', function () {
-          var view = button.getAttribute('data-media-view');
-          applyView(view);
-          try {
-            window.localStorage.setItem(storageKey, view);
-          } catch (error) {
-            /* 隐私模式下 localStorage 可能不可写，视图切换本身仍然有效。 */
-          }
-        });
-      });
-    });
-  })();
-</script>

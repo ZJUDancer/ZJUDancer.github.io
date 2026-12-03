@@ -1,10 +1,11 @@
 name: Build
 
-# 每次 PR 以及推送到主分支都构建一次，确认站点还能正常生成。
+# 每次 PR 以及推送到发布分支都构建一次，确认站点还能正常生成。
+# （master 是遗留的旧站源码分支，不参与构建。）
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [faster_website]
   workflow_dispatch:
 
 jobs:
@@ -15,6 +16,17 @@ jobs:
 
       # 按 mise.toml 安装 hugo-extended / go / node
       - uses: jdx/mise-action@v5
+
+      # 缓存 npm 下载缓存与 Hugo 模块/图片处理缓存，避免每次构建全量重下重处理
+      - name: Cache npm and Hugo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/hugo_cache
+          key: ${{ runner.os }}-hugo-npm-${{ hashFiles('package-lock.json', 'go.sum', 'mise.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-hugo-npm-
 
       - name: Build site
         run: mise run build

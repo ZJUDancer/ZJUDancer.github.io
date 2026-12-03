@@ -11,6 +11,10 @@ contactInfo:
   github: ZJUDancer
 
 # some summary about what you do
+# These lines loop in the home typing carousel: short, restrained and formal.
 summary:
-  - one of the best teams
-  - RoboCup HSL
+  - Enabling robots to read the game
+  - Testing algorithms under real match conditions
+  - Making autonomous decisions on the pitch
+  - Exploring the limits of humanoid motion
+  - Coordinating every attack as a team

@@ -1,0 +1,133 @@
+{{/* 项目覆盖主题的 helpers/script-bundle.html（hugo-toha/toha v4.16.0）。
+     主题原版用 js.Build 打单文件包，mermaid / KaTeX 等重库会被打进每个页面
+     都加载的 application.js。这里改用 Hugo 0.142+ 的 js.Batch：它原生开启
+     esbuild 代码分割，features/index.js 里的动态 import() 会成为独立的
+     懒加载 chunk，没有对应内容的页面不会下载它们。
+
+     与主题原版的对应关系：
+       - get-esbuild-options.html 的 defines / inject 放进 Config；
+       - 主题 JS 里 `import * as params from '@params'` 读的是 Script 级
+         params，所以 feature 配置传给 Script 而不是 Config；
+       - 入口仍是主题的 scripts/application.js（sections / pages / features
+         三个 index.js 已由项目 assets 覆盖裁剪）。
+     产物发布在 /js/ 下：入口 app.js 再套一层 fingerprint 做缓存失效，
+     chunk 文件名自带内容哈希。主题升级后请比对一次上游文件。 */}}
+{{- $opts := partial "helpers/get-esbuild-options.html" -}}
+{{- $batch := js.Batch "js" -}}
+{{- with $batch.Config -}}
+  {{- .SetOptions (dict
+    "defines" $opts.defines
+    "minify" true
+    "sourceMap" (cond hugo.IsProduction "none" "inline")
+    "inject" (slice "scripts/process-shim.js")
+  ) -}}
+{{- end -}}
+{{- with $batch.Group "app" -}}
+  {{- with .Script "app" -}}
+    {{- .SetOptions (dict
+      "resource" (resources.Get "scripts/application.js")
+      "params" $opts.params
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Build 必须放进 templates.Defer：Hugo 并发渲染页面，多处直接调 Build
+       会竞态（表现为请求挂起或 nil resource 报错）。Defer 用固定 key，
+       全部页面渲染完后只构建一次，结果插回每个调用处。 */ -}}
+{{- with (templates.Defer (dict "key" "zjudancer-app-bundle")) -}}
+  {{- /* Defer 块作用域独立，用同一 ID 重新取回同一个 batcher */ -}}
+  {{- $b := js.Batch "js" -}}
+  {{- range $b.Build.Groups.app -}}
+    {{- if eq .MediaType.SubType "css" -}}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{- else -}}
+      {{- $js := . | fingerprint -}}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{/* 微信内置浏览器兜底（传统内联脚本，任何内核都执行）：
+     微信 Android 的 X5 等旧内核可能不执行 type="module"，整包 JS 失效时
+     导航展开按钮点了没反应、首页滚动不换色。图标已改为内联 SVG 不依赖 JS；
+     这里在 DOMContentLoaded 时检查入口置的 window.__zjudancerApp（模块脚本
+     先于 DOMContentLoaded 执行），标志缺失才接管交互，正常浏览器直接返回，
+     不与 Bootstrap 的 data-api 双重绑定。语法保持 ES5 以兼容旧内核。 */}}
+<script>
+(function () {
+  function onReady(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  }
+  onReady(function () {
+    if (window.__zjudancerApp) return;
+    var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+    each(document.querySelectorAll('[data-bs-toggle="collapse"]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.querySelector(btn.getAttribute('data-bs-target'));
+        if (!target) return;
+        var open = target.classList.toggle('show');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+    each(document.querySelectorAll('[data-bs-toggle="dropdown"]'), function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var menu = btn.parentElement.querySelector('.dropdown-menu');
+        if (!menu) return;
+        var open = !menu.classList.contains('show');
+        each(document.querySelectorAll('.dropdown-menu.show'), function (m) { m.classList.remove('show'); });
+        if (open) menu.classList.add('show');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.dropdown')) return;
+      each(document.querySelectorAll('.dropdown-menu.show'), function (m) { m.classList.remove('show'); });
+    });
+    each(document.querySelectorAll('.navbar-collapse'), function (panel) {
+      panel.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A' && !e.target.classList.contains('dropdown-toggle')) panel.classList.remove('show');
+      });
+    });
+    var sidebarToggle = document.getElementById('sidebar-toggler');
+    if (sidebarToggle) sidebarToggle.addEventListener('click', function () {
+      var sidebar = document.getElementById('sidebar-section');
+      if (!sidebar) return;
+      if (sidebar.classList.contains('expanded')) {
+        sidebar.classList.remove('expanded');
+      } else {
+        var toc = document.getElementById('toc-section');
+        if (toc && toc.classList.contains('hide')) toc.classList.remove('hide');
+        sidebar.classList.add('expanded');
+        if (window.innerWidth < 768) {
+          document.body.scrollTop = 0;
+          document.documentElement.scrollTop = 0;
+          var hero = document.getElementById('hero-area');
+          if (hero) hero.classList.toggle('hide');
+        }
+      }
+      var content = document.getElementById('content-section');
+      if (content) content.classList.toggle('hide');
+    });
+    var nav = document.getElementById('top-navbar');
+    if (nav && nav.classList.contains('homepage')) {
+      var update = function () {
+        var scrolled = window.scrollY > 40;
+        nav.classList.toggle('transparent-navbar', !scrolled);
+        nav.classList.toggle('shadow', scrolled);
+        var tog = document.getElementById('navbar-toggler');
+        if (tog) {
+          tog.classList.toggle('navbar-dark', !scrolled);
+          tog.classList.toggle('navbar-light', scrolled);
+        }
+        var themeIcon = document.getElementById('navbar-theme-icon-svg');
+        if (themeIcon) themeIcon.classList.toggle('svg-inverted', !scrolled);
+        var logo = document.getElementById(scrolled ? 'main-logo' : 'inverted-logo');
+        var cur = document.getElementById('logo');
+        if (logo && cur) cur.setAttribute('src', logo.getAttribute('src'));
+      };
+      document.addEventListener('scroll', update);
+      update();
+    }
+  });
+})();
+</script>

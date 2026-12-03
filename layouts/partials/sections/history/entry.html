@@ -2,7 +2,7 @@
 {{ $experience := .experience }}
 {{ $labels := .labels }}
 
-<div class="col-10 col-lg-8">
+<div class="history-entry">
     <div class="experience-entry-heading">
         {{ with $experience.logo }}
             {{ $logoImage := resources.Get . }}
@@ -44,13 +44,11 @@
             <ul class="history-events">
                 {{ range . }}
                     <li>
-                        {{ with .time }}<span class="history-event-time">{{ . }}</span>{{ end }}
-                        {{ .text | markdownify }}
-                        {{ with .url }}
-                            <a class="history-event-source" href="{{ . }}" target="_blank" rel="noopener noreferrer" title="{{ . }}">
-                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            </a>
-                        {{ end }}
+                        <span class="history-event-time">
+                            {{- with .time }}{{ . }}{{ end -}}
+                            {{- with .url }}<a class="history-event-source" href="{{ . }}" target="_blank" rel="noopener noreferrer" title="{{ . }}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{{ end -}}
+                        </span>
+                        <span class="history-event-text">{{ .text | markdownify }}</span>
                     </li>
                 {{ end }}
             </ul>

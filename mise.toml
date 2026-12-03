@@ -1,7 +1,8 @@
 [tools]
 hugo-extended = '0.167.0'
-node = 'latest'
-go = 'latest'
+# 钉住大版本，保证本地与 CI 构建环境可复现（go 版本与 go.mod 保持一致）
+node = '24'
+go = '1.25'
 
 [tasks.install]
 description = "Install dependencies"
@@ -12,20 +13,12 @@ description = "Build Hugo site"
 depends = ["install"]
 run = "hugo --gc --minify"
 
-# 本地预览地址是根路径 http://localhost:1313/：由 config/development/hugo.yaml 固定，
-# 所以 `hugo server`（不管怎么敲、加不加参数）都在根路径，不用记 /website/ 这种前缀。
-# 线上是 GitHub Pages 项目站点，地址带子路径（hugo.yaml 的 baseURL 里那个 /website/），
-# 所以发布前顺手跑一次 `mise run server-subpath`，按线上路径再看一眼——这样能在本地
-# 提前发现「写死的根路径」这类问题（中文首页曾经被算成 /zh-cn/website 而 404 就是这一类）。
+# 本地预览与线上都在根路径：线上是组织站点 https://zjudancer.github.io/，
+# 本地由 config/development/hugo.yaml 固定为 http://localhost:1313/。
 [tasks.server]
 description = "Run hugo server (http://localhost:1313/)"
 depends = "install"
 run = "hugo server -w"
-
-[tasks.server-subpath]
-description = "Run hugo server with the production sub-path (http://localhost:1313/website/)"
-depends = "install"
-run = "hugo server -w -b http://localhost:1313/website/"
 
 [tasks.update]
 description = "Update the theme to latest release"

@@ -14,7 +14,7 @@ section:
   # hideTitle: true
 
 # One-line description shown above the table
-intro: ZJUDancer's competition record, taken from official results pages or contemporary reports. Click a competition name to open the source, or a competition type below to filter the table.
+intro: "The score stops at the final whistle; we keep moving. Every result is where the next match begins."
 
 # Competition types used by the filter bar above the table.
 # Tabs are generated from this list, in this order, and a tab only shows up when
@@ -47,205 +47,226 @@ labels:
 # Competition records
 # type: one of the ids listed under `types` above
 # result: gold = champion (1st) / silver = runner-up (2nd) / bronze = third place (3rd) / other
-# url points to the official results page published by the organiser of that event
-# The notes quote the official standings so every row can be checked against the source
+#
+# Conventions (follow these when adding or editing records):
+# 1) url: prefer the organiser's official results page / award list PDF; if the event
+#    site is gone, use a Web Archive snapshot of the official page (e.g. German Open
+#    2019); if neither exists, use contemporary authoritative reports (state media,
+#    official university news, e.g. China Open 2010/2020). No self-media or reprints.
+# 2) award: the highest truthful wording — official final rank (Champion / Runner-up /
+#    Third / Fourth) > knockout round reached (Quarter-finalist / Round of 16; a group
+#    stage exit also counts as that round when the round had exactly that many teams,
+#    e.g. the 16-team second round robin in 2008, or the 16-team fields in 2024 and the
+#    2026 China Robot Competition division) > group rank (Third in group). Never "N/A",
+#    never process descriptions like "second round robin".
+# 3) note: two parts — official ranking context (top-three chain, or our rank with the
+#    teams above and below: teams above explain a loss, teams below demonstrate strength)
+#    plus key matches and special records (scores against strong teams, unbeaten runs,
+#    clean sheets, penalty wins), separated by semicolons; never empty. Scores and
+#    records must be checkable against the source or contemporary authoritative reports.
+# 4) name: official event name + year (host city, official league name of that year).
+#    League names follow the official naming per year: Humanoid League KidSize for
+#    2007-2025; from 2026 the humanoid league merged into the Humanoid Soccer League
+#    with Small/Middle/Large Divisions (at the Macao Invitational we entered the Middle
+#    Division as HCL-Dancer, a Zhejiang University - HKUST(GZ) joint team); China
+#    division event names follow the official programme / award list.
 competitions:
 - date: "2026"
   type: rcap
-  name: RoboCup Asia-Pacific (RCAP) Macao Invitational Tournament 2026 (Macao, China, Humanoid Soccer League - Small Division)
+  name: RoboCup Asia-Pacific Macao Invitational Tournament 2026 (Macao, China, Humanoid Soccer League Middle Division)
   award: Champion
   result: gold
-  url: https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX
-  note: "Official standings: 1st ZJUDancer."
+  url: https://moi2026.robocupap.org/wp-content/results/7.%20RCAP-MOI%202026_Award_Humanoid_Major.pdf
+  note: "Entered as HCL-Dancer, a Zhejiang University - HKUST(GZ) joint team; official standings HCL-Dancer / PCMS-HRG-Alpha / Starkit; won all three group games with 27 goals scored, final 10:6 over PCMS-HRG-Alpha, unbeaten throughout."
 
 - date: "2026"
   type: china
-  name: 2026 China Robot Competition and RoboCup China Open (3v3 Football AI Competition - Humanoid Division)
-  award: Third place in group stage
+  name: 2026 China Robot Competition and RoboCup China Open, China Robot Competition division (Hangzhou, China, 3v3 Football AI Competition - Humanoid)
+  award: Round of 16
   result: other
   url: https://rcccaa.drct-caa.org.cn/image/file/20261026/1792981862278705.pdf
-  note: "Group stage: 3rd ZJUDancer."
+  note: "16 teams entered; the official award list champions CAU Mountain&Sea and third-place BISTU Water (both medallists in the 2026 World Championship Large Division); our team did not advance from the group stage."
 
 - date: "2026"
   type: german
-  name: RoboCup German Open 2026 (Cologne, Germany, Humanoid Soccer League - Small Division)
+  name: RoboCup German Open 2026 (Cologne, Germany, Humanoid Soccer League Small Division)
   award: Champion
   result: gold
   url: https://robocup.de/germanopen-2026/ergebnisse/major/humanoid-soccer-league
-  note: "Official standings: 1st ZJUDancer, 2nd Hamburg Bit-Bots, 3rd Berlin United; won the semi-final 1:0 and the final 4:0."
+  note: "Official standings ZJUDancer / Hamburg Bit-Bots / Berlin United; unbeaten with 5 wins and 1 draw in six games, 4:0 over Berlin United in the group, semi-final 1:0 and final 4:0 over Hamburg Bit-Bots."
 
 - date: "2026"
   type: world
-  name: RoboCup 2026 World Championship (Incheon, Korea, Humanoid Soccer League - Small Division)
+  name: RoboCup 2026 World Championship (Incheon, Korea, Humanoid Soccer League Small Division)
   award: Fifth to eighth
   result: other
   url: https://hsl.robocup.org/robocup-2026/results/
-  note: "Play-in won 4:1 against ICHIRO ITS, quarter-final lost 2:7 to Invic. Official top three: Invic, Hamburg Bit-Bots, GeoHBots."
+  note: "Official top three Invic / Hamburg Bit-Bots / GeoHBots; Swiss stage 2 wins, 2 draws, 1 loss (the only loss 2:3 to runner-up Hamburg Bit-Bots), play-in 4:1 over ICHIRO ITS, quarter-final lost to champion Invic."
 
 - date: "2025"
   type: world
-  name: RoboCup 2025 World Championship (Salvador, Brazil, Humanoid League - KidSize)
+  name: RoboCup 2025 World Championship (Salvador, Brazil, Humanoid League KidSize)
   award: Fourth place
   result: other
   url: https://humanoid.robocup.org/robocup-2025/schedule-and-results-rc-hl-2025/
-  note: "Official top three: Boosted HTWK, THMOS, NUbots."
+  note: "Official top three Boosted HTWK / THMOS / NUbots; quarter-final 3:0 over Blenders FC, semi-final lost to champion Boosted HTWK and third-place match lost to NUbots."
 
 - date: "2024"
   type: world
-  name: RoboCup 2024 World Championship (Eindhoven, Netherlands, Humanoid League - KidSize)
+  name: RoboCup 2024 World Championship (Eindhoven, Netherlands, Humanoid League KidSize)
   award: Round of 16
   result: other
   url: https://humanoid.robocup.org/hl-2024/results-rc-hl-2024/kid-and-adult-sizes-games/
-  note: "Official top three: CIT Brains, KURA, Barelang FC."
+  note: "Official top three CIT Brains / KURA / Barelang FC; third in group B (ahead of UTRA Robosoccer), 3:0 over UTRA Robosoccer in the group; group rivals KURA and Barelang FC finished second and third that year."
 
 - date: "2023"
   type: rcap
-  name: RoboCup Asia-Pacific Tianjin Invitational Tournament 2023 (Tianjin, China, Humanoid League)
+  name: RoboCup Asia-Pacific Tianjin Invitational Tournament 2023 (Tianjin, China, Humanoid League KidSize)
   award: Champion
   result: gold
-  url: https://tji2023.robocupap.org/results/
-  note: "Official standings: 1st ZJUDancer, 2nd Beihang Robotics Team, 3rd TH-MOS."
+  url: https://www.tji2023.robocupap.org/wp-content/4.%20RCAP-TJI2023_Awards_RoboCupSoccer.pdf
+  note: "Official standings ZJUDancer / Beihang Robotics Team / TH-MOS; 4:0 over the Tsinghua University team in the group, final 5:0, no goals conceded throughout."
 
 - date: "2023"
   type: rcap
-  name: RoboCup Asia-Pacific 2023 (PyeongChang, Korea, Humanoid League - KidSize)
+  name: RoboCup Asia-Pacific 2023 (PyeongChang, Korea, Humanoid League KidSize)
   award: Third place
   result: bronze
-  url: https://2023.robocupap.org/results/
-  note: "Official standings: 1st RO:BIT, 2nd R-SCUAD, 3rd ZJUDancer."
+  url: https://2023.robocupap.org/wp-content/uploads/results/RCAP2023_Award_Humanoid.pdf
+  note: "Official standings RO:BIT / R-SCUAD / ZJUDancer."
 
 - date: "2020"
   type: china
-  name: RoboCup China Open 2020 (Nanjing, China, Humanoid League)
+  name: RoboCup China Open 2020 (Nanjing, China, Humanoid League KidSize)
   award: Champion
   result: gold
   url: http://www.cse.zju.edu.cn/2020/1120/c39283a2714518/page.htm
-  note: ""
+  note: "Beat the Southeast University and Tsinghua University teams in the group, final 7:0 over the Northwestern Polytechnical University team, no goals conceded throughout."
 
 - date: "2019"
   type: world
-  name: RoboCup 2019 World Championship (Sydney, Australia, Humanoid League - KidSize)
+  name: RoboCup 2019 World Championship (Sydney, Australia, Humanoid League KidSize)
   award: Runner-up
   result: silver
   url: https://humanoid.robocup.org/hl-2019/results/
-  note: "Official standings: 1st Rhoban, 2nd ZJUDancer, 3rd CIT Brains; 3rd in the Drop-In."
+  note: "Official standings Rhoban / ZJUDancer / CIT Brains; 4:2 over eventual third-place CIT Brains in the group; 3rd in the Drop-In."
 
 - date: "2019"
   type: german
-  name: RoboCup German Open 2019 (Magdeburg, Germany, Humanoid KidSize)
+  name: RoboCup German Open 2019 (Magdeburg, Germany, Humanoid League KidSize)
   award: Runner-up
   result: silver
   url: https://web.archive.org/web/20210925180353/https://2019.robocupgermanopen.de/en/results/major/humanoid-kid-size
-  note: "Official standings: 1st Rhoban FC, 2nd ZJUDancer, 3rd Starkit."
+  note: "Official standings Rhoban FC / ZJUDancer / Starkit."
 
 - date: "2018"
   type: world
-  name: RoboCup 2018 World Championship (Montreal, Canada, Humanoid League - KidSize)
+  name: RoboCup 2018 World Championship (Montreal, Canada, Humanoid League KidSize)
   award: Fourth place
   result: other
   url: https://humanoid.robocup.org/hl-2018/results/
-  note: "Official top three: Rhoban, MRL-HSL, Barelang FC; won the round of sixteen and the quarter-final; 2nd in the Drop-In."
+  note: "Official top three Rhoban / MRL-HSL / Barelang FC; 7:0 in the round of sixteen and 5:0 over SYCU-Legendary in the quarter-final, semi-final lost to runner-up MRL-HSL and third-place match to third-place Barelang FC; 2nd in the Drop-In."
 
 - date: "2017"
   type: world
-  name: RoboCup 2017 World Championship (Nagoya, Japan, Humanoid League - KidSize)
+  name: RoboCup 2017 World Championship (Nagoya, Japan, Humanoid League KidSize)
   award: Runner-up
   result: silver
   url: https://humanoid.robocup.org/hl-2017/results/
-  note: "Official standings: 1st Rhoban, 2nd ZJUDancer, 3rd CIT Brains; 2nd in the Drop-In."
+  note: "Official standings Rhoban / ZJUDancer / CIT Brains; 6:0 over NUbots in the quarter-final and 1:0 over eventual third-place CIT Brains in the semi-final, the final the only loss; 2nd in the Drop-In."
 
 - date: "2017"
   type: iran
-  name: RoboCup IranOpen 2017 (Tehran, Iran, Humanoid League - KidSize)
+  name: RoboCup IranOpen 2017 (Tehran, Iran, Humanoid League KidSize)
   award: Champion
   result: gold
   url: https://en.mehrnews.com/news/124630/Iran-s-MRL-team-comes-1st-at-RoboCup-IranOpen-201-7
-  note: "Standings: 1st ZJUDancer, 2nd MRL-HSL, 3rd FUmanoids - Berlin United; won the final 4:2."
+  note: "Official standings ZJUDancer / MRL-HSL / FUmanoids-Berlin United; took the title ahead of host-country powerhouse MRL-HSL."
 
 - date: "2016"
   type: world
-  name: RoboCup 2016 World Championship (Leipzig, Germany, Humanoid League - KidSize)
+  name: RoboCup 2016 World Championship (Leipzig, Germany, Humanoid League KidSize)
   award: Runner-up
   result: silver
   url: https://humanoid.robocup.org/hl-2016/results/
-  note: "Official standings: 1st Rhoban, 2nd ZJUDancer, 3rd CIT Brains."
+  note: "Official standings Rhoban / ZJUDancer / CIT Brains; semi-final won 1:0 on penalties against eventual third-place CIT Brains, final lost 4:5 on penalties to Rhoban, unbeaten in regular time throughout."
 
 - date: "2015"
   type: world
-  name: RoboCup 2015 World Championship (Hefei, China, Humanoid League - KidSize)
+  name: RoboCup 2015 World Championship (Hefei, China, Humanoid League KidSize)
   award: Runner-up
   result: silver
   url: https://humanoid.robocup.org/hl-2015/results/
-  note: "Official standings: 1st CIT Brains Kid, 2nd ZJUDancer, 3rd Rhoban."
+  note: "Official standings CIT Brains Kid / ZJUDancer / Rhoban; semi-final 2:0 over eventual third-place Rhoban, the final (0:1) the only loss."
 
 - date: "2014"
   type: world
-  name: RoboCup 2014 World Championship (João Pessoa, Brazil, Humanoid League - KidSize)
+  name: RoboCup 2014 World Championship (João Pessoa, Brazil, Humanoid League KidSize)
   award: Quarter-finalist
   result: other
   url: https://humanoid.robocup.org/hl-2014/results/
-  note: "Official top three: CIT Brains, Bold Hearts, Baset; won round-robin groups H and L."
+  note: "Official top three CIT Brains / Bold Hearts / Baset; won both round-robin groups H and L (five wins), quarter-final lost to eventual third-place Baset."
 
 - date: "2013"
   type: world
-  name: RoboCup 2013 World Championship (Eindhoven, Netherlands, Humanoid League - KidSize)
+  name: RoboCup 2013 World Championship (Eindhoven, Netherlands, Humanoid League KidSize)
   award: Third place
   result: bronze
   url: https://humanoid.robocup.org/hl-2013/results/
-  note: "Official standings: 1st Team DARwIn, 2nd AUTMan, 3rd ZJUDancer; won the third-place match 5:1."
+  note: "Official standings Team DARwIn / AUTMan / ZJUDancer; six straight wins without conceding (37 goals) before the semi-final, third-place match 5:1 over CIT Brains Kid."
 
 - date: "2012"
   type: world
-  name: RoboCup 2012 World Championship (Mexico City, Mexico, Humanoid League - KidSize)
+  name: RoboCup 2012 World Championship (Mexico City, Mexico, Humanoid League KidSize)
   award: Fourth place
   result: other
   url: https://humanoid.robocup.org/hl-2012/results/
-  note: "Official top three: Team DARwIn, CIT Brains Kid, Darmstadt; beat MRL 4:2 in the quarter-final."
+  note: "Official top three Team DARwIn / CIT Brains Kid / Darmstadt Dribblers; won both round-robin groups (including 5:0 over FUmanoids and 5:0 over NUbots), quarter-final 4:2 over MRL, semi-final and third-place match lost to the champion and third-place team respectively."
 
 - date: "2011"
   type: world
-  name: RoboCup 2011 World Championship (Istanbul, Türkiye, Humanoid League - KidSize)
+  name: RoboCup 2011 World Championship (Istanbul, Türkiye, Humanoid League KidSize)
   award: Quarter-finalist
   result: other
   url: https://humanoid.robocup.org/hl-2011/results/
-  note: "Official top three: Team DARwIn, CIT Brains, Darmstadt."
+  note: "Official top three Team DARwIn / CIT Brains / Darmstadt Dribblers; 3:0 over MRL in the intermediate round, quarter-final lost to eventual runner-up CIT Brains."
 
 - date: "2010"
   type: world
-  name: RoboCup 2010 World Championship (Singapore, Humanoid League - KidSize)
+  name: RoboCup 2010 World Championship (Singapore, Humanoid League KidSize)
   award: Quarter-finalist
   result: other
   url: https://humanoid.robocup.org/hl-2010/results/
-  note: "Official top three: Darmstadt, FUmanoids, CIT Brains Kid; won group E."
+  note: "Official top three Darmstadt Dribblers / FUmanoids / CIT Brains Kid; won group E (two wins, 13 goals scored, none conceded), quarter-final 3:5 to eventual third-place CIT Brains Kid."
 
 - date: "2010"
   type: china
-  name: China Robot Competition & RoboCup Open 2010 (Ordos, China, Humanoid - KidSize)
+  name: China Robot Competition & RoboCup Open 2010 (Ordos, China, Humanoid League KidSize)
   award: Champion
   result: gold
   url: https://www.zju.edu.cn/2010/0728/c41533a62885/page.htm
-  note: "Defended the national title without dropping a match (25 goals scored, none conceded); also national champion in 2007 and 2009."
+  note: "Defended the national title with a perfect round-robin record, 25 goals scored and none conceded; also national champion in 2007 and 2009."
 
 - date: "2009"
   type: world
-  name: RoboCup 2009 World Championship (Graz, Austria, Humanoid League - KidSize)
+  name: RoboCup 2009 World Championship (Graz, Austria, Humanoid League KidSize)
   award: Quarter-finalist
   result: other
   url: https://humanoid.robocup.org/hl-2009/results/
-  note: "Official top three: Darmstadt, FUmanoids, CIT Brains Kid; won group D."
+  note: "Official top three Darmstadt Dribblers / FUmanoids / CIT Brains Kid; won group D (two wins, 14 goals scored, none conceded), quarter-final lost to eventual champion Darmstadt Dribblers."
 
 - date: "2008"
   type: world
-  name: RoboCup 2008 World Championship (Suzhou, China, Humanoid League - KidSize)
-  award: Second round robin
+  name: RoboCup 2008 World Championship (Suzhou, China, Humanoid League KidSize)
+  award: Round of 16
   result: other
   url: https://humanoid.robocup.org/hl-2008/results/
-  note: "Official top three: NimbRo, Team Osaka, CIT Brains; won the intermediate round against Robo Erectus."
+  note: "Official top three NimbRo / Team Osaka / CIT Brains; two 0:0 draws with B-Human in the first round, 1:0 over Robo Erectus in the intermediate round to reach the 16-team second round, 4:1 over UChile Roadrunners there."
 
 - date: "2007"
   type: world
-  name: RoboCup 2007 World Championship (Atlanta, USA, Humanoid League - KidSize)
-  award: First round robin
+  name: RoboCup 2007 World Championship (Atlanta, USA, Humanoid League KidSize)
+  award: Third in group
   result: other
   url: https://humanoid.robocup.org/hl-2007/results/
-  note: "Official top three: NimbRo, Team Osaka, FUmanoid."
+  note: "Official top three NimbRo / Team Osaka / FUmanoid; third in group A (2 wins, 2 draws, 1 loss), 1:0 over eventual fourth-place Team RO-PE."
