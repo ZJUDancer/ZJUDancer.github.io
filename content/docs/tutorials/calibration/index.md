@@ -46,7 +46,7 @@ x为机器人编号
 ## Step 4： 外参标定过程
 
 摊开那个标定⽩布，展平，然后如图所⽰，把机器⼈放在细线交叉点（红圈处，⾯朝⽩布），注意图中右上⻆那个图案需要被遮起来
-<img src="image.png" alt="image">
+<img src="image.webp" alt="image">
 然后打开新的终端运⾏calib_ext，终端提⽰时输⼊机器⼈位置A，机器⼈编号1（如果没有请忽略），机器⼈应该会⾃⼰运转；
 
 ⼤概运⾏五分钟左右，即可关闭tmux的两个终端；
@@ -61,7 +61,7 @@ x为机器人编号
 下找到⼀个名为matlab的⽂件夹，把这个⽂件夹也⼀同下载到你的电脑⾥。
 
 打开你电脑上的matlab,导⼊这个⽂件夹，以及 `bot1_ext_A.txt` （外参标定数据）与 `bot1_in.txt` （去畸变后的内参矩阵）这两个⽂件，在运⾏之前，需要改⼀下main.m程序，如下图把lb和ub数组⾥z这⼀列都改成50,会有更好地效果。然后点击运⾏，等待⼀会⼉你就能看到终端输出了⼀个外参矩阵，然后会出现⼀张图，如果图中的红点分布⾮常集中，且全部在蓝点附近，则效果⽐较好，如果没有，则要思考哪⾥出现了问题。
-<img src="image-1.png" alt="image">
+<img src="image-1.webp" alt="image">
 把matalb终端⾥⽣成的外参矩阵复制粘贴到刚刚的  
 `robocup_ws/core/src/dconfig/1/division/camera.yml`，替换原有的extrinsic parameters矩阵，就在最底下，应该很清楚能够看到。
 

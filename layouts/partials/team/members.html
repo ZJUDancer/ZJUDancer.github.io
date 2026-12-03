@@ -1,37 +1,34 @@
-{{/* Team 页面的「队伍成员」：一张圆角卡片，先队长，再按组别做并列卡片、组内按年级列出队员。
-     每个年级的名字用小号两列排布，组别卡片在窄屏自动减列。
+{{/* Team 页面的「队伍成员」：编辑式名单。队长单独一行（小标签 + 加粗名字），
+     下面按组别排左对齐文本块：组名 + 人数，组内按年级把名字用、连成自然段落。
+     不用居中胶囊、彩色卡底和名字网格——那套看起来像模板生成的仪表盘。
      数据见 data/<语言>/team.yaml 的 rosterHeading / leadersHeading / leaders /
      membersHeading / memberGroups。 */}}
 <div class="container-fluid anchor pb-5 team-roster-section">
   <h1 class="text-center"><span id="team-roster"></span>{{ .rosterHeading }}</h1>
   <div class="container">
-    <div class="roster-card">
-      <div class="roster-block">
-        <span class="roster-label">{{ .leadersHeading }}</span>
-        {{/* 用 div 而不是 p：主题有一条全局的 p{text-align:left;color:...}，
-           p 上的 text-align 会盖掉从卡片继承下来的居中，名字会贴到左边、颜色也和队员那排不一样。 */}}
-        <div class="roster-leaders">{{ delimit .leaders "、" }}</div>
-      </div>
-      <div class="roster-block">
-        <span class="roster-label">{{ .membersHeading }}</span>
-        <div class="roster-groups">
-          {{ range .memberGroups }}
-          <section class="roster-group">
-            <h3 class="roster-group-title">{{ .name }}</h3>
-            {{ range .years }}
+    <p class="roster-leader-line">
+      <span class="roster-label">{{ .leadersHeading }}</span>
+      <strong>{{ delimit .leaders (cond (eq site.Language.Lang "zh-cn") "、" ", ") }}</strong>
+    </p>
+    <div class="roster-groups">
+      {{ range .memberGroups }}
+        {{ $n := 0 }}
+        {{ range .years }}{{ $n = add $n (len .members) }}{{ end }}
+        <section class="roster-group">
+          <h3 class="roster-group-title">
+            {{- .name -}}
+            <span class="roster-group-count">
+              {{- if eq site.Language.Lang "zh-cn" }}{{ $n }} 人{{ else }}{{ $n }} {{ if eq $n 1 }}member{{ else }}members{{ end }}{{ end -}}
+            </span>
+          </h3>
+          {{ range .years }}
             <div class="roster-year">
               <h4 class="roster-year-title">{{ .year }}</h4>
-              <ul class="roster-members">
-                {{ range .members }}
-                <li>{{ . }}</li>
-                {{ end }}
-              </ul>
+              <p class="roster-members">{{ delimit .members (cond (eq site.Language.Lang "zh-cn") "、" ", ") }}</p>
             </div>
-            {{ end }}
-          </section>
           {{ end }}
-        </div>
-      </div>
+        </section>
+      {{ end }}
     </div>
   </div>
 </div>

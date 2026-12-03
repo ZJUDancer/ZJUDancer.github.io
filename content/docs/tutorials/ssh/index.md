@@ -10,13 +10,13 @@ weight: 4
 
 2. vscode 先安装 ssh 插件：remote-ssh
 
-<img src="43c16ccc2ecf4f6ace60eb0e326e267d.png" alt="用SSH连接机器人" />
+<img src="43c16ccc2ecf4f6ace60eb0e326e267d.webp" alt="用SSH连接机器人" />
 
 3. 安装完后点击左侧侧边栏的远程资源管理器，光标挪到 ssh 上，点击右侧显示的 `+`
 
 4. 输入：`ssh nvidia@192.168.50.23x`（x 为机器人编号），按 `Enter`
 
-<img src="51fd8e996b9ad0a5560807cf5e646da7.png" alt="用SSH连接机器人" />
+<img src="51fd8e996b9ad0a5560807cf5e646da7.webp" alt="用SSH连接机器人" />
 
 5. 选择第一个选项，一般是 `xxx/home/config`
 
@@ -26,7 +26,7 @@ weight: 4
 
 8. 输入密码：`nvidia`，按 `Enter`
 
-<img src="c6f636bd547fbb121492b8a75f943292.png" alt="用SSH连接机器人" />
+<img src="c6f636bd547fbb121492b8a75f943292.webp" alt="用SSH连接机器人" />
 
 9. 此时一般已经连上机器人了。假如显示连接失败，可能有以下原因：
 

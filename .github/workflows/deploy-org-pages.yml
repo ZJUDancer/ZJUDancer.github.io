@@ -29,8 +29,24 @@ jobs:
 
       - uses: jdx/mise-action@v5
 
+      # 缓存 npm 下载缓存与 Hugo 模块/图片处理缓存，避免每次部署全量重下重处理
+      - name: Cache npm and Hugo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/hugo_cache
+          key: ${{ runner.os }}-hugo-npm-${{ hashFiles('package-lock.json', 'go.sum', 'mise.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-hugo-npm-
+
       - name: Build site
         run: mise run build -b "https://zjudancer.github.io/"
+
+      # 主题自带全部国家/地区的国旗 SVG（500+ 个），本站语言选择器只用中/美两个，
+      # 发布前裁掉其余的，减小 Pages 产物体积（不影响访客下载，只影响部署包）。
+      - name: Prune unused flag icons
+        run: find public/flags -type f ! -name 'cn.svg' ! -name 'us.svg' -delete
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

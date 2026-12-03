@@ -10,16 +10,17 @@ section:
   hideFromHome: true
   template: sections/media.html
 
-# One-line introduction above the timeline
-intro: Reports, team updates and videos featuring ZJUDancer, newest first. Click a card to read the original story.
+# One-line introduction above the table
+intro: Reports and footage featuring ZJUDancer, newest first; results follow the organisers' official pages. Click an entry title to read the original, click a kind to filter the table.
 
-# Fixed text used inside the cards
+# Fixed text used by the filter bar and the table
 labels:
-  read: Read original
-  viewLabel: View
-  viewDetail: Show details
-  viewCover: Covers only
-  visitChannel: Visit channel
+  all: All entries
+  date: Date
+  title: Entry
+  kind: Kind
+  summary: Summary
+  total: Entries
 
 # Story types
 categories:
@@ -28,7 +29,7 @@ categories:
   alumni: People & alumni
   video: Video
 
-# Official video accounts, kept above the timeline so they stay easy to find.
+# Official video accounts, rendered as pill links shaped like the filter buttons.
 channels:
   title: Official video channels
   intro: Match footage, skills reels and team updates land here first.
@@ -38,61 +39,63 @@ channels:
     description: Match recordings, skills demos and training clips
     url: https://space.bilibili.com/3546773001866106
     icon: fab fa-bilibili
-    tone: bilibili
 
   - platform: YouTube
     handle: "@ZJUDancer"
     description: International match footage, qualification videos and finals
     url: https://www.youtube.com/@ZJUDancer
     icon: fab fa-youtube
-    tone: youtube
 
-# Grouped by year, newest first within each year. `date` is month/day only;
-# the year is shown by the group heading.
+# Copy rules: titles are the original headline or a plain "event + placing" statement;
+# summaries are one sentence of checkable facts (placing, score, opponent), with no
+# "the official page shows / an overview introduces" scaffolding. Placings and scores
+# use the same wording as the accomplishments table.
+# Grouped by year, newest first within each year. `date` is month/day only.
 # Each item: title / source / kind / summary / url / image (optional, relative to assets/).
 years:
 - year: 2026
   items:
   - date: "11.29"
-    title: "RCAP Macao Invitational Tournament: ZJUDancer wins the Small division"
-    source: RCAP MOI 2026 official results
+    title: "RCAP Macao Invitational: HCL-Dancer wins the Middle division"
+    source: RCAP MOI 2026 official award list
     kind: competition
-    summary: The official tournament results platform ranks ZJUDancer first, making the team the 2026 RCAP Macao Invitational champion.
-    url: https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX
+    summary: Entered as HCL-Dancer, a Zhejiang University - HKUST(GZ) joint team; won all three group games with 27 goals scored and the final 10:6 over PCMS-HRG-Alpha, unbeaten throughout. Photo shows the teams on stage at the award ceremony.
+    url: https://moi2026.robocupap.org/wp-content/results/7.%20RCAP-MOI%202026_Award_Humanoid_Major.pdf
+    image: images/media/rcap-macau-2026-team.jpg
 
   - date: "11.27"
-    title: 2026 RCAP Macao Invitational Tournament official website
+    title: RCAP Macao Invitational Tournament 2026 official website
     source: RCAP MOI 2026
     kind: competition
-    summary: The tournament was held in Macao, China, from 27-29 November and covered the Small, Middle and Large divisions of the Humanoid Soccer League.
+    summary: Held in Macao, China, on 27-29 November, with Small, Middle and Large divisions of the Humanoid Soccer League.
     url: https://moi2026.robocupap.org/
 
   - date: "10.26"
-    title: "2026 RoboCup China Open: ZJUDancer finishes third in the group stage"
+    title: "2026 China Open, China Robot Competition division: official results"
     source: Chinese Association of Automation
     kind: competition
-    summary: ZJUDancer competed in the 3v3 Football AI Competition - Humanoid Division and finished third in the group stage.
+    summary: 16 teams in the 3v3 Football AI Humanoid event; our team exited in the group stage with no award on the official list. Champions CAU Mountain&Sea, third place BISTU Water.
     url: https://rcccaa.drct-caa.org.cn/image/file/20261026/1792981862278705.pdf
 
   - date: "07"
-    title: "RoboCup 2026: the first Humanoid Soccer League World Cup"
+    title: "RoboCup 2026 Incheon World Cup: 5th-8th in Small"
     source: RoboCup HSL
     kind: competition
-    summary: ZJUDancer competed in the Small division in Incheon, Korea, and finished 5th–8th.
+    summary: Swiss round 2 wins, 2 draws, 1 loss; play-off 4:1 over ICHIRO ITS, quarter-final loss to Invic.
     url: https://hsl.robocup.org/robocup-2026/results/
 
   - date: "04.20"
-    title: "2026 RoboCup China Open: ZJUDancer advances from the Small group"
+    title: "2026 RoboCup China Open: ZJUDancer into the Small knockout rounds"
     source: Chinese Association of Automation
     kind: competition
-    summary: The official group-stage qualification list confirms ZJUDancer's place in the Small division knockout rounds.
+    summary: The official group-stage qualification list includes ZJUDancer.
     url: https://rcccaa.drct-caa.org.cn/article_info.php?id=123
 
   - date: "03.20"
     title: Pi+ platform helps the ZJU team win the German Open
     source: Tencent Cloud Developer Community
     kind: competition
-    summary: ZJUDancer reached the final with five wins and one draw, then beat Hamburg Bit-Bots 4:0 to win the Small division.
+    summary: German Open Small division with five wins and one draw, final 4:0 over Hamburg Bit-Bots.
     url: https://cloud.tencent.com/developer/news/3716257
     image: images/media/german-open-2026-1.jpg
 
@@ -100,15 +103,15 @@ years:
     title: Chinese and German universities take the honours at the German Open
     source: German Study Abroad / WeChat
     kind: competition
-    summary: An on-site report on the German Open, where ZJUDancer beat Hamburg Bit-Bots 4:0 in the final, with photos from the arena.
+    summary: On-site report on the German Open, with ZJUDancer's 4:0 final win and photos from the arena.
     url: https://mp.weixin.qq.com/s?__biz=MzAwNDg0Njg2NQ==&mid=2649539426&idx=1&sn=6b57015613caea39ef8a00a7fd9ecc8e
     image: images/media/wechat-german-open-2026.jpg
 
   - date: "03.15"
-    title: "RoboCup German Open 2026: ZJUDancer wins the title"
+    title: "RoboCup German Open 2026: Small division champions"
     source: RoboCup HSL
     kind: competition
-    summary: The official results page shows ZJUDancer going 3-1-0 in the group, beating Berlin United 1–0 in the semi-final and Hamburg Bit-Bots 4–0 in the final.
+    summary: Group stage 3 wins and 1 draw, semi-final 1:0 over Berlin United, final 4:0 over Hamburg Bit-Bots.
     url: https://hsl.robocup.org/2026-robocup-german-open/
 
 - year: 2025
@@ -117,14 +120,14 @@ years:
     title: ZJUDancer open-sources its complete match software
     source: ZJUDancer GitHub
     kind: team
-    summary: The team released its full competition software stack to lower the barrier for new RoboCup humanoid teams.
+    summary: The full competition software stack is open on GitHub for new teams to study and reuse.
     url: https://github.com/ZJUDancer
 
   - date: "08.02"
     title: Made-in-China robots shine at the Robot World Cup
     source: People's Daily Overseas Edition
     kind: competition
-    summary: Coverage of the 2025 Robot World Cup notes that Zhejiang's ZJUDancer finished runner-up in its division.
+    summary: Coverage of the five Chinese university teams at the 2025 World Cup, from Tsinghua and CAU to Zhejiang's ZJUDancer.
     url: http://paper.people.com.cn/rmrbhwb/pc/content/202508/02/content_30092615.html
     image: images/media/people-daily-2025.jpg
 
@@ -132,7 +135,7 @@ years:
     title: "RoboCup 2025 Salvador: NUbots vs ZJUDancer"
     source: NUbots / YouTube
     kind: video
-    summary: Pitch-side footage of ZJUDancer's Small division match against NUbots at the 2025 World Cup in Salvador.
+    summary: Pitch-side recording of the first half of NUbots vs ZJUDancer in KidSize at the 2025 World Cup.
     url: https://www.youtube.com/watch?v=uyDVqbK4yIs
     image: images/media/youtube-2025-salvador.jpg
 
@@ -140,14 +143,14 @@ years:
     title: China wins its first RoboCup title, aiming to beat a human World Cup champion by 2050
     source: Sina Finance / STAR Market Daily
     kind: competition
-    summary: An overview of the 2025 field introduces ZJUDancer competing in the Small division with robots named Robot 2–5.
+    summary: Report on the 2025 field; ZJUDancer enters KidSize with robots named Robot 2-5.
     url: https://cj.sina.com.cn/articles/view/2868676035/aafc85c301901fwjw
 
   - date: "07.20"
     title: "Robot World Cup kicks off: can Chinese teams win?"
     source: China News Service / Sohu
     kind: competition
-    summary: A preview of the Chinese teams names ZJUDancer as Zhejiang University's entry in the small-size humanoid division.
+    summary: Pre-tournament report on the Chinese entries; ZJUDancer plays in the humanoid KidSize division.
     url: https://roll.sohu.com/a/914893605_123753
     image: images/media/robocup-2025-3.jpg
 
@@ -155,14 +158,14 @@ years:
     title: A professor building a company between research and production
     source: Zhejiang Daily / Zhejiang University
     kind: alumni
-    summary: The story of Deep Robotics founder Zhu Qiuguo traces his start back to ZJUDancer.
+    summary: Profile of Deep Robotics founder Zhu Qiuguo, tracing his start back to ZJUDancer.
     url: http://www.news.zju.edu.cn/2025/0702/c86727a3066318/page.htm
 
   - date: "05.05"
-    title: "2025 RoboCup China Open Humanoid final: ZJUDancer 1–2 TH-MOS"
+    title: "2025 RoboCup China Open Humanoid final: ZJUDancer 1-2 TH-MOS"
     source: ZJUDancer Bilibili
     kind: video
-    summary: Full recording of the 2025 China Open Humanoid League final, where ZJUDancer lost 1–2 to Tsinghua's TH-MOS.
+    summary: Full recording of the China Open Humanoid final, ZJUDancer losing 1:2 to Tsinghua's TH-MOS.
     url: https://www.bilibili.com/video/BV12vVrz2EUL/
     image: images/media/bili-2025-china-final.jpg
 
@@ -170,7 +173,7 @@ years:
     title: ZJUDancer 2025 qualification video
     source: wang314 / YouTube
     kind: video
-    summary: A pre-season qualification video showing ball localization and walking toward the ball ahead of the 2025 World Cup.
+    summary: "World Cup qualification video: localizing an unknown ball position and walking toward it."
     url: https://www.youtube.com/watch?v=xBzYvDxYTIc
     image: images/media/youtube-2025-qualification.jpg
 
@@ -178,30 +181,30 @@ years:
     title: "Why Zhejiang University? Two questions from Zhejiang Daily"
     source: Guancha
     kind: alumni
-    summary: A report on ZJU's innovation ecosystem recalls Zhu Qiuguo joining ZJUDancer under Professor Rong Xiong.
+    summary: Report on ZJU's innovation ecosystem, including Zhu Qiuguo joining ZJUDancer under Professor Rong Xiong.
     url: https://www.guancha.cn/ChengShi/2025_02_20_765740.shtml
 
   - date: "02.20"
     title: An innovation ecosystem cultivates innovative talent
     source: Zhejiang University
     kind: alumni
-    summary: The university profiles ZJUDancer and other hands-on projects as part of its robotics talent pipeline.
+    summary: University report using ZJUDancer as an example of its robotics talent pipeline.
     url: http://www.news.zju.edu.cn/2025/0220/c775a3017207/page.htm
 
 - year: 2024
   items:
   - date: "07"
-    title: "RoboCup 2024: Round of 16 in KidSize"
+    title: "RoboCup 2024 Eindhoven World Cup: round of 16 in KidSize"
     source: RoboCup Humanoid League
     kind: competition
-    summary: ZJUDancer reached the round of 16 in the KidSize competition in Eindhoven, the Netherlands.
+    summary: Third in group B and out at the group stage, recorded as round of 16; group rivals KURA and Barelang FC finished second and third overall.
     url: https://humanoid.robocup.org/hl-2024/results-rc-hl-2024/kid-and-adult-sizes-games/
 
   - date: "07"
     title: "RoboCup 2024: KURA vs ZJUDancer"
     source: Zaky Askar Sonia / YouTube
     kind: video
-    summary: Match footage from the 2024 KidSize competition in Eindhoven between KURA and ZJUDancer.
+    summary: Match recording from the Eindhoven KidSize competition, KURA vs ZJUDancer.
     url: https://www.youtube.com/watch?v=hmU8WWDS3wY
     image: images/media/youtube-2024-kura-match.jpg
 
@@ -211,7 +214,7 @@ years:
     title: ZJUDancer soccer playing skills
     source: Bilibili
     kind: video
-    summary: A skills reel showing localization, walking to the ball and shooting during team practice.
+    summary: "Skills reel: basic movements and shooting on the practice field."
     url: https://www.bilibili.com/video/BV1Uc41117Fb/
     image: images/media/bili-2023-skills.jpg
 
@@ -219,7 +222,7 @@ years:
     title: ZJUDancer wins the Humanoid League at RoboCup Asia-Pacific Tianjin
     source: ZJU College of Control Science and Engineering
     kind: competition
-    summary: The team won the Humanoid League title at the 2023 RoboCup Asia-Pacific Tianjin International Invitational.
+    summary: "Humanoid League champions at the Tianjin invitational: 4:0 over Tsinghua in the group, 5:0 in the final, no goals conceded."
     url: http://www.cse.zju.edu.cn/2023/0524/c73392a2762224/page.htm
     image: images/media/apac-tianjin-2023.jpg
 
@@ -229,31 +232,31 @@ years:
     title: ZJUDancer defends the Humanoid League title at the 2021 RoboCup China Open
     source: Sina News / CNR
     kind: competition
-    summary: The closing report confirms ZJUDancer's Humanoid League title and quotes team member Liu Jiangpin on competing in Tianjin.
+    summary: Closing report confirming ZJUDancer's defended Humanoid League title.
     url: https://news.sina.com.cn/o/2021-05-24/doc-ikmyaawc7184918.shtml
-    image: images/media/sina-2021-tianjin.png
+    image: images/media/sina-2021-tianjin.jpg
 
   - date: "05.22"
     title: Champions crowned as two Robot World Cup events conclude
     source: NetEase / Tianjin Daily
     kind: competition
-    summary: ZJUDancer defended its Humanoid League title at the 2021 RoboCup China Open.
+    summary: Report on the 2021 China Open Humanoid League title.
     url: https://www.163.com/dy/article/GAKV7RNV05348LIJ.html
 
 - year: 2020
   items:
   - date: "12.12"
-    title: ZJU robot soccer team dazzles at 2020 RoboCup China Competition
+    title: ZJU teams take the Small Size and Humanoid titles at the 2020 RoboCup China Open
     source: Zhejiang University (English)
     kind: competition
-    summary: The university's English site reports ZJUNlict and ZJUDancer winning the Small Size and Humanoid KidSize leagues, and profiles ZJUDancer's autonomous robotics work.
+    summary: "University English-site report: ZJUNlict wins the Small Size league, ZJUDancer the Humanoid league."
     url: https://www.zju.edu.cn/english/_t874/2020/1212/c19573a2231049/page.htm
 
   - date: "11.19"
     title: ZJUDancer wins the 2020 RoboCup China Open Humanoid League
     source: ZJU College of Control Science and Engineering
     kind: competition
-    summary: The team won the Humanoid League in Nanjing, giving ZJU a double title together with ZJUNlict.
+    summary: Humanoid League champions in Nanjing with a 7:0 final over NWPU and no goals conceded; ZJUNlict took the Small Size title at the same event.
     url: http://www.cse.zju.edu.cn/2020/1120/c39283a2714518/page.htm
     image: images/media/china-open-2020.jpg
 
@@ -263,7 +266,7 @@ years:
     title: ZJUDancer takes KidSize runner-up at RoboCup 2019
     source: ZJU College of Control Science and Engineering
     kind: competition
-    summary: The college's official recap of RoboCup 2019, where ZJUNlict defended the Small Size title and ZJUDancer finished second in KidSize.
+    summary: "Sydney World Cup: ZJUNlict defends the Small Size title, ZJUDancer finishes second in KidSize and third in Drop-In."
     url: http://www.cse.zju.edu.cn/2019/0707/c39353a2693430/page.htm
     image: images/media/cse-2019-runner-up.jpg
 
@@ -271,23 +274,23 @@ years:
     title: "RoboCup 2019 KidSize final: Rhoban vs ZJUDancer"
     source: Bilibili
     kind: video
-    summary: Video of the 2019 KidSize final; ZJUDancer finished runner-up and placed third in the Drop-In challenge.
+    summary: Full recording of the Sydney World Cup KidSize final, ZJUDancer finishing runner-up.
     url: https://www.bilibili.com/video/BV1U3411k7BA/
 
 - year: 2018
   items:
   - date: "06"
-    title: "RoboCup 2018: fourth place in KidSize"
+    title: "RoboCup 2018 Montreal World Cup: fourth in KidSize"
     source: RoboCup Humanoid League
     kind: competition
-    summary: The team reached the semi-finals in Montreal, finished fourth in KidSize and placed second in Drop-In.
+    summary: Fourth in KidSize, second in Drop-In.
     url: https://humanoid.robocup.org/hl-2018/results/
 
   - date: "06"
     title: "2018 KidSize third-place match: Barelang FC vs ZJUDancer"
     source: Barelang FC / YouTube
     kind: video
-    summary: Barelang FC won the third-place match on penalties, 4–3, leaving ZJUDancer fourth overall.
+    summary: Third-place match decided on penalties, Barelang FC winning 4:3.
     url: https://www.youtube.com/watch?v=22MWLSFS2Y4
     image: images/media/youtube-2018-third-place.jpg
 
@@ -297,14 +300,14 @@ years:
     title: ZJU students who love building robots
     source: Qianjiang Evening News / NetEase
     kind: team
-    summary: A feature on ZJUDancer's third consecutive World Cup runner-up finish, including the rebuilt torso and a rewritten vision stack.
+    summary: Feature on the team's third consecutive World Cup runner-up finish and the rebuilt torso and rewritten vision stack behind it.
     url: https://www.163.com/news/article/CR7B1SBA000187VI.html
 
   - date: "07.31"
     title: "RoboCup 2017 KidSize final: ZJUDancer vs Rhoban"
     source: Rhoban Officiel / YouTube
     kind: video
-    summary: Full recording of the 2017 Nagoya final, where ZJUDancer finished runner-up for the third consecutive year.
+    summary: Full recording of the Nagoya World Cup KidSize final, ZJUDancer's third straight runner-up finish.
     url: https://www.youtube.com/watch?v=UStWRR1r4aU
     image: images/media/youtube-2017-final.jpg
 
@@ -312,7 +315,7 @@ years:
     title: ZJU robot football team wins again at RoboCup IranOpen
     source: Zhejiang University / Sohu
     kind: competition
-    summary: ZJUDancer beat MRL-HSL 4:2 in the IranOpen final, using the event as preparation for the Nagoya World Cup.
+    summary: IranOpen KidSize champions, ranked ahead of MRL-HSL and FUmanoids-Berlin United.
     url: https://www.sohu.com/a/135107287_329003
 
 - year: 2016
@@ -321,24 +324,24 @@ years:
     title: "RoboCup 2016 KidSize final: Rhoban vs ZJUDancer"
     source: Rhoban Officiel / YouTube
     kind: video
-    summary: Full recording of the 2016 Leipzig final, where ZJUDancer finished runner-up.
+    summary: Full recording of the Leipzig World Cup KidSize final, lost 4:5 on penalties to Rhoban.
     url: https://www.youtube.com/watch?v=d8UQGfvfTlE
     image: images/media/youtube-2016-final.jpg
 
   - date: "07"
-    title: "RoboCup 2016: KidSize runner-up"
+    title: "RoboCup 2016 Leipzig World Cup: KidSize runner-up"
     source: RoboCup Humanoid League
     kind: competition
-    summary: ZJUDancer finished second in KidSize in Leipzig, returning to the World Cup podium for a second straight year.
+    summary: Semi-final win over CIT Brains on penalties, final lost 4:5 on penalties, unbeaten in regular time throughout.
     url: https://humanoid.robocup.org/hl-2016/results/
 
 - year: 2015
   items:
   - date: "07"
-    title: "RoboCup 2015: KidSize runner-up"
+    title: "RoboCup 2015 Hefei World Cup: KidSize runner-up"
     source: RoboCup Humanoid League
     kind: competition
-    summary: The team finished second in KidSize at the Hefei World Cup, behind CIT Brains Kid.
+    summary: Semi-final 2:0 over Rhoban; the only loss was the final, 0:1 to CIT Brains Kid.
     url: https://humanoid.robocup.org/hl-2015/results/
 
 - year: 2014
@@ -347,7 +350,7 @@ years:
     title: ZJUDancer 2014 World Cup qualification video
     source: ZJUDancer / YouTube
     kind: video
-    summary: The team's qualification video for RoboCup 2014, showing walking, localization and shooting on a standard KidSize field.
+    summary: "World Cup qualification video: walking, localization and shooting on a standard KidSize field."
     url: https://www.youtube.com/watch?v=PhlA4Btuauc
     image: images/media/youtube-2014-qualification.jpg
 
@@ -357,7 +360,7 @@ years:
     title: ZJUDancer 2013 World Cup qualification video
     source: ZJUDancer / YouTube
     kind: video
-    summary: An early qualification video showing the team's KidSize robots in match conditions.
+    summary: Early qualification video of the KidSize robots in match conditions.
     url: https://www.youtube.com/watch?v=BzEzoR6S45A
     image: images/media/youtube-2013-qualification.jpg
 
@@ -367,7 +370,7 @@ years:
     title: All ZJUDancer goals at the 2010 China Open
     source: ZJUDancer / YouTube
     kind: video
-    summary: A goals compilation from the 2010 China Open, including a 16–0 result.
+    summary: Goals compilation from the China Open, including a 16:0 result.
     url: https://www.youtube.com/watch?v=VwWJyQatD1Q
     image: images/media/youtube-2010-goals.jpg
 
@@ -375,7 +378,7 @@ years:
     title: ZJUDancer defends its national title
     source: Zhejiang University
     kind: competition
-    summary: ZJUDancer won every match in Ordos to retain the China Robot Competition Humanoid League title, scoring 25 goals without conceding.
+    summary: Undefeated round-robin in Ordos to retain the Humanoid League title, 25 goals scored and none conceded.
     url: http://www.news.zju.edu.cn/2010/0728/c758a62885/page.htm
 
 - year: 2009
@@ -384,7 +387,7 @@ years:
     title: ZJU humanoid team reaches World Cup quarter-finals
     source: Zhejiang University
     kind: competition
-    summary: ZJUDancer reached the RoboCup Humanoid League quarter-finals in Graz, then China's best result in the event.
+    summary: "Quarter-finals in Graz: two group wins with 14 goals scored and none conceded, then a quarter-final loss to eventual champions Darmstadt Dribblers."
     url: http://www.news.zju.edu.cn/2009/0714/c758a62756/page.htm
 
 - year: 2007
@@ -393,7 +396,7 @@ years:
     title: ZJU wins the China humanoid robot football championship
     source: Zhejiang University
     kind: competition
-    summary: Three self-built humanoid robots, named Wukong, Bajie and Sha Seng, won the Humanoid League in Jinan.
+    summary: Three self-built humanoids, Wukong, Bajie and Sha Seng, win in Jinan; group stage includes a 1:0 win over fourth-placed Team RO-PE.
     url: http://www.news.zju.edu.cn/2007/1105/c775a74011/page.htm
 
 - year: 2006
@@ -402,5 +405,5 @@ years:
     title: ZJU students win the China Robot Competition
     source: Zhejiang University
     kind: team
-    summary: The team began building its humanoid robots in July 2006, named the first one KingKong, and took second place in its first humanoid technical challenge.
+    summary: Humanoid development started in July 2006 with the first robot named KingKong; the debut entry took second place in the humanoid technical challenge.
     url: http://www.news.zju.edu.cn/2006/1011/c3234a207867/page.htm

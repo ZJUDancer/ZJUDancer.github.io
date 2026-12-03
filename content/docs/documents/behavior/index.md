@@ -4,8 +4,6 @@ description: "dancer-behavior 行为树与策略模块的代码阅读笔记。"
 weight: 1
 ---
 
-**老文档：Behavior module**
-
 ## Overview
 
 `dancer-behavior` 是我们的策略模块，其主要由以下组件组成：

@@ -11,15 +11,16 @@ section:
   template: sections/media.html
 
 # 页面正文上方的一句话说明
-intro: ZJUDancer 的公开报道、队伍动态与影像资料，按时间倒序收录。点击卡片阅读原文。
+intro: ZJUDancer 的公开报道与影像资料，按时间倒序收录，赛果以主办方官方页面为准。点击报道标题阅读原文，点击类型筛选表格。
 
-# 卡片上的固定文案
+# 表格与筛选栏的固定文案
 labels:
-  read: 阅读原文
-  viewLabel: 浏览方式
-  viewDetail: 展开细节
-  viewCover: 只看封面
-  visitChannel: 前往频道
+  all: 全部报道
+  date: 时间
+  title: 报道
+  kind: 类型
+  summary: 摘要
+  total: 记录条数
 
 # 报道类型
 categories:
@@ -28,7 +29,7 @@ categories:
   alumni: 人物与校友
   video: 影像资料
 
-# 官方影像账号：放在时间轴上方，和报道列表分开，避免账号入口被年份淹没。
+# 官方影像账号：做成与筛选按钮同形的胶囊入口，放在筛选栏上方。
 channels:
   title: 官方影像频道
   intro: 比赛录像、技能展示和队伍日常，会先在这里更新。
@@ -38,60 +39,61 @@ channels:
     description: 比赛录像、技能展示与队内训练片段
     url: https://space.bilibili.com/3546773001866106
     icon: fab fa-bilibili
-    tone: bilibili
 
   - platform: YouTube
     handle: "@ZJUDancer"
     description: 国际赛事录像、资格视频与历年决赛
     url: https://www.youtube.com/@ZJUDancer
     icon: fab fa-youtube
-    tone: youtube
 
-# 按年份分组，组内倒序；date 只写月日，年份由分组标题给出。
+# 文案规范：标题用报道原题或「赛事＋名次」的事实陈述；摘要一句话写清可核实的事实
+# （名次、比分、对手），不写「官方显示／盘点／介绍」一类铺垫；名次与比分与获奖记录同一口径。
+# 按年份分组，组内倒序；date 只写月日，年份由分组给出。
 # 每条：title / source / kind / summary / url / image（可选，路径相对 assets/）。
 years:
 - year: 2026
   items:
   - date: "11.29"
-    title: RCAP 澳门邀请赛：ZJUDancer 夺得 Small 组冠军
-    source: RCAP MOI 2026 官方赛果
+    title: RCAP 澳门邀请赛：HCL-Dancer 夺得 Middle 组冠军
+    source: RCAP MOI 2026 官方冠军名单
     kind: competition
-    summary: 官方赛事成绩平台显示 ZJUDancer 位列第 1 名，获得 2026 年 RCAP 澳门邀请赛冠军。
-    url: https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX
+    summary: 以浙大–港科大（广州）联队 HCL-Dancer 名义参赛，小组三战全胜进 27 球，决赛 10:6 胜 PCMS-HRG-Alpha，全程不败；图为颁奖礼各队合照。
+    url: https://moi2026.robocupap.org/wp-content/results/7.%20RCAP-MOI%202026_Award_Humanoid_Major.pdf
+    image: images/media/rcap-macau-2026-team.jpg
 
   - date: "11.27"
-    title: 2026 RCAP 澳门邀请赛官网
+    title: RCAP 澳门邀请赛 2026 官网
     source: RCAP MOI 2026
     kind: competition
-    summary: 赛事于 11 月 27–29 日在中国澳门举行，涵盖 Humanoid Soccer League 的 Small、Middle 和 Large 组别。
+    summary: 赛事 11 月 27–29 日在中国澳门举行，设 Humanoid Soccer League Small、Middle、Large 三个组别。
     url: https://moi2026.robocupap.org/
 
   - date: "10.26"
-    title: 2026 中国赛：ZJUDancer 小组赛第三名
+    title: 2026 中国赛·中国机器人大赛赛区成绩公示
     source: 中国自动化学会
     kind: competition
-    summary: ZJUDancer 参加 3V3 足球 AI 赛 - 类人组，小组赛排名第三。
+    summary: 3V3 足球 AI 赛类人组 16 队参赛，本队小组未出线、无奖项记录；冠军山海队、季军 Water 队。
     url: https://rcccaa.drct-caa.org.cn/image/file/20261026/1792981862278705.pdf
 
   - date: "07"
-    title: RoboCup 2026：首届人形足球联赛世界杯
+    title: RoboCup 2026 仁川世界杯：Small 组 5–8 名
     source: RoboCup HSL
     kind: competition
-    summary: ZJUDancer 在韩国仁川参加 Small 组比赛，最终位列 5–8 名。
+    summary: 瑞士轮 2 胜 2 平 1 负，附加赛 4:1 胜 ICHIRO ITS，1/4 决赛负 Invic。
     url: https://hsl.robocup.org/robocup-2026/results/
 
   - date: "04.20"
-    title: 2026 中国赛类人组小组出线：ZJUDancer 晋级
+    title: 2026 中国赛 RoboCup 赛区：ZJUDancer 晋级类人组 Small 淘汰赛
     source: 中国自动化学会
     kind: competition
-    summary: 官方公布足球机器人类人组小组出线名单，ZJUDancer 进入 Small 组淘汰赛。
+    summary: 官方公布足球机器人类人组小组出线名单，含 ZJUDancer。
     url: https://rcccaa.drct-caa.org.cn/article_info.php?id=123
 
   - date: "03.20"
     title: Pi+ 平台助力浙大战队登顶德国公开赛
     source: 腾讯云开发者社区
     kind: competition
-    summary: ZJUDancer 以 5 胜 1 平进入决赛，随后 4:0 击败 Hamburg Bit-Bots，夺得 Small 组冠军。
+    summary: 德国公开赛 Small 组 5 胜 1 平，决赛 4:0 胜 Hamburg Bit-Bots。
     url: https://cloud.tencent.com/developer/news/3716257
     image: images/media/german-open-2026-1.jpg
 
@@ -99,15 +101,15 @@ years:
     title: 中德高校纷纷夺冠！机器人“打架”好燃！
     source: 德国留学那点事 / 微信
     kind: competition
-    summary: 现场报道德国公开赛：ZJUDancer 决赛 4:0 战胜 Hamburg Bit-Bots 夺冠，文中含赛场与观众照片。
+    summary: 德国公开赛现场报道，含 ZJUDancer 决赛 4:0 夺冠与赛场照片。
     url: https://mp.weixin.qq.com/s?__biz=MzAwNDg0Njg2NQ==&mid=2649539426&idx=1&sn=6b57015613caea39ef8a00a7fd9ecc8e
     image: images/media/wechat-german-open-2026.jpg
 
   - date: "03.15"
-    title: RoboCup 2026 德国公开赛：ZJUDancer 夺冠
+    title: RoboCup 2026 德国公开赛：Small 组冠军
     source: RoboCup HSL
     kind: competition
-    summary: 官方赛果页显示 ZJUDancer 小组赛 3 胜 1 平，半决赛 1:0 胜 Berlin United，决赛 4:0 胜 Hamburg Bit-Bots。
+    summary: 小组 3 胜 1 平，半决赛 1:0 胜 Berlin United，决赛 4:0 胜 Hamburg Bit-Bots。
     url: https://hsl.robocup.org/2026-robocup-german-open/
 
 - year: 2025
@@ -116,14 +118,14 @@ years:
     title: ZJUDancer 开源整套比赛代码
     source: ZJUDancer GitHub
     kind: team
-    summary: 队伍将整套比赛软件开源，降低新队伍进入 RoboCup 人形组的技术门槛。
+    summary: 整套比赛软件在 GitHub 开源，供新队伍参考与复现。
     url: https://github.com/ZJUDancer
 
   - date: "08.02"
     title: “中国智造”闪耀机器人世界杯
     source: 人民日报海外版
     kind: competition
-    summary: 报道 2025 机器人世界杯，提到浙江 ZJUDancer 在所属组别获得亚军。
+    summary: 2025 世界杯中国高校队伍报道，清华、中国农大、浙大等 5 支队伍参赛，含 ZJUDancer。
     url: http://paper.people.com.cn/rmrbhwb/pc/content/202508/02/content_30092615.html
     image: images/media/people-daily-2025.jpg
 
@@ -131,7 +133,7 @@ years:
     title: RoboCup 2025 萨尔瓦多：NUbots vs ZJUDancer
     source: NUbots / YouTube
     kind: video
-    summary: 2025 世界杯小型组赛场影像，由 NUbots 从场边记录的对阵 ZJUDancer 的半场录像。
+    summary: 场边记录：2025 世界杯 KidSize 组 NUbots 对阵 ZJUDancer 的半场录像。
     url: https://www.youtube.com/watch?v=uyDVqbK4yIs
     image: images/media/youtube-2025-salvador.jpg
 
@@ -139,14 +141,14 @@ years:
     title: 中国机器人首夺冠军，目标 2050 年击败人类世界杯冠军
     source: 新浪财经 / 科创板日报
     kind: competition
-    summary: 盘点 2025 世界杯参赛阵容，介绍 ZJUDancer 以 Robot 2~5 出战 Small 组。
+    summary: 2025 世界杯参赛阵容报道，ZJUDancer 以 Robot 2~5 出战 KidSize 组。
     url: https://cj.sina.com.cn/articles/view/2868676035/aafc85c301901fwjw
 
   - date: "07.20"
     title: 机器人世界杯开踢，中国队伍能否圆梦冠军？
     source: 中国新闻网 / 搜狐
     kind: competition
-    summary: 赛前报道中国队伍参赛情况，点名浙江大学 ZJUDancer 参加类人组小型尺寸组。
+    summary: 赛前报道中国队伍参赛情况，ZJUDancer 参加类人组 KidSize。
     url: https://roll.sohu.com/a/914893605_123753
     image: images/media/robocup-2025-3.jpg
 
@@ -154,14 +156,14 @@ years:
     title: 教授办企业，游刃“研”“产”间
     source: 浙江日报 / 浙江大学
     kind: alumni
-    summary: 从 ZJUDancer 走出的朱秋国创办云深处科技，报道回望他在机器人队的起点。
+    summary: 朱秋国创办云深处科技的人物报道，回溯他在 ZJUDancer 的起点。
     url: http://www.news.zju.edu.cn/2025/0702/c86727a3066318/page.htm
 
   - date: "05.05"
     title: 2025 RoboCup 中国赛类人组决赛：ZJUDancer 1–2 TH-MOS
     source: ZJUDancer Bilibili
     kind: video
-    summary: 2025 中国赛类人组决赛全场录像，ZJUDancer 在决赛中 1:2 负于清华 TH-MOS。
+    summary: 中国赛类人组决赛全场录像，ZJUDancer 1:2 负清华 TH-MOS。
     url: https://www.bilibili.com/video/BV12vVrz2EUL/
     image: images/media/bili-2025-china-final.jpg
 
@@ -169,7 +171,7 @@ years:
     title: ZJUDancer 2025 参赛资格视频
     source: wang314 / YouTube
     kind: video
-    summary: 世界杯前的资格视频，展示机器人对未知足球位置的定位与朝球行走能力。
+    summary: 世界杯资格视频：未知足球位置的定位与朝球行走。
     url: https://www.youtube.com/watch?v=xBzYvDxYTIc
     image: images/media/youtube-2025-qualification.jpg
 
@@ -177,30 +179,30 @@ years:
     title: 为什么是浙大？浙江省委机关报“两问”
     source: 观察者网
     kind: alumni
-    summary: 报道浙大创新创业生态，提到朱秋国在熊蓉指导下加入 ZJUDancer 的经历。
+    summary: 浙大创新创业生态报道，含朱秋国在熊蓉指导下加入 ZJUDancer 的经历。
     url: https://www.guancha.cn/ChengShi/2025_02_20_765740.shtml
 
   - date: "02.20"
     title: 创新生态造就创新人才
     source: 浙江大学
     kind: alumni
-    summary: 校方报道以 ZJUDancer 等创新实践为例，讲述浙大机器人人才培养路径。
+    summary: 校方报道以 ZJUDancer 为例介绍机器人人才培养路径。
     url: http://www.news.zju.edu.cn/2025/0220/c775a3017207/page.htm
 
 - year: 2024
   items:
   - date: "07"
-    title: RoboCup 2024：KidSize 十六强
+    title: RoboCup 2024 埃因霍温世界杯：KidSize 十六强
     source: RoboCup Humanoid League
     kind: competition
-    summary: ZJUDancer 在荷兰埃因霍温参加 KidSize 组比赛，晋级十六强。
+    summary: 小组 B 第三、小组未出线，记十六强；同组 KURA、Barelang FC 获该届亚、季军。
     url: https://humanoid.robocup.org/hl-2024/results-rc-hl-2024/kid-and-adult-sizes-games/
 
   - date: "07"
     title: RoboCup 2024：KURA vs ZJUDancer
     source: Zaky Askar Sonia / YouTube
     kind: video
-    summary: 2024 埃因霍温 KidSize 组比赛录像，记录 KURA 与 ZJUDancer 的场上交手。
+    summary: 埃因霍温 KidSize 组比赛录像，KURA 对阵 ZJUDancer。
     url: https://www.youtube.com/watch?v=hmU8WWDS3wY
     image: images/media/youtube-2024-kura-match.jpg
 
@@ -210,7 +212,7 @@ years:
     title: ZJUDancer Soccer Playing Skills
     source: Bilibili
     kind: video
-    summary: 队伍技能展示视频，记录机器人在训练场上的基础动作与射门。
+    summary: 技能展示：训练场上的基础动作与射门。
     url: https://www.bilibili.com/video/BV1Uc41117Fb/
     image: images/media/bili-2023-skills.jpg
 
@@ -218,7 +220,7 @@ years:
     title: ZJUDancer 荣获亚太机器人世界杯天津邀请赛类人组冠军
     source: 浙江大学控制学院
     kind: competition
-    summary: 队伍在 2023 亚太机器人世界杯天津国际邀请赛中以明显优势夺得类人组冠军。
+    summary: 天津邀请赛类人组冠军，小组赛 4:0 胜清华、决赛 5:0，全程零失球。
     url: http://www.cse.zju.edu.cn/2023/0524/c73392a2762224/page.htm
     image: images/media/apac-tianjin-2023.jpg
 
@@ -228,31 +230,31 @@ years:
     title: 2021 RoboCup 中国赛落幕，ZJUDancer 卫冕类人组冠军
     source: 新浪新闻 / 央广网
     kind: competition
-    summary: 赛事闭幕报道确认 ZJUDancer 卫冕类人组冠军，并引用了队员刘将品对天津赛场的评价。
+    summary: 闭幕报道确认 ZJUDancer 卫冕类人组冠军。
     url: https://news.sina.com.cn/o/2021-05-24/doc-ikmyaawc7184918.shtml
-    image: images/media/sina-2021-tianjin.png
+    image: images/media/sina-2021-tianjin.jpg
 
   - date: "05.22"
     title: 冠军出炉！两大机器人世界杯赛事圆满落幕
     source: 网易 / 天津日报
     kind: competition
-    summary: ZJUDancer 在 2021 RoboCup 机器人世界杯中国赛类人组卫冕冠军。
+    summary: 2021 中国赛类人组冠军报道。
     url: https://www.163.com/dy/article/GAKV7RNV05348LIJ.html
 
 - year: 2020
   items:
   - date: "12.12"
-    title: 浙大机器人足球队闪耀 2020 RoboCup 中国赛（英文报道）
+    title: 浙大两支队伍分获 2020 RoboCup 中国赛小型组与类人组冠军
     source: 浙江大学英文网
     kind: competition
-    summary: 学校英文站报道 ZJUNlict 与 ZJUDancer 分获小型组、类人组冠军，并介绍 ZJUDancer 的自主机器人技术。
+    summary: 校方英文站报道：ZJUNlict 获小型组冠军、ZJUDancer 获类人组冠军。
     url: https://www.zju.edu.cn/english/_t874/2020/1212/c19573a2231049/page.htm
 
   - date: "11.19"
     title: ZJUDancer 荣获 2020 RoboCup 中国赛类人组冠军
     source: 浙江大学控制学院
     kind: competition
-    summary: 队伍在南京举行的 2020 RoboCup 机器人世界杯中国赛类人组夺冠，与 ZJUNlict 同届实现“双冠”。
+    summary: 南京中国赛类人组冠军，决赛 7:0 胜西北工业大学、全程零失球；同届 ZJUNlict 获小型组冠军。
     url: http://www.cse.zju.edu.cn/2020/1120/c39283a2714518/page.htm
     image: images/media/china-open-2020.jpg
 
@@ -262,7 +264,7 @@ years:
     title: 喜讯！ZJUNlict 卫冕 RoboCup 小型组世界冠军，ZJUDancer 荣获小仿人组亚军
     source: 浙江大学控制学院
     kind: competition
-    summary: 学院官方回顾 2019 世界杯：ZJUNlict 卫冕小型组冠军，ZJUDancer 获得 KidSize 亚军。
+    summary: 悉尼世界杯：ZJUNlict 卫冕小型组冠军，ZJUDancer 获 KidSize 亚军、Drop-In 季军。
     url: http://www.cse.zju.edu.cn/2019/0707/c39353a2693430/page.htm
     image: images/media/cse-2019-runner-up.jpg
 
@@ -270,23 +272,23 @@ years:
     title: RoboCup 2019 KidSize 决赛：Rhoban vs ZJUDancer
     source: Bilibili
     kind: video
-    summary: 2019 世界杯 KidSize 决赛录像；ZJUDancer 获得亚军，并在 Drop-In 项目中排名第三。
+    summary: 悉尼世界杯 KidSize 决赛全场录像，ZJUDancer 获亚军。
     url: https://www.bilibili.com/video/BV1U3411k7BA/
 
 - year: 2018
   items:
   - date: "06"
-    title: RoboCup 2018：KidSize 第四名
+    title: RoboCup 2018 蒙特利尔世界杯：KidSize 第四名
     source: RoboCup Humanoid League
     kind: competition
-    summary: 队伍在加拿大蒙特利尔晋级四强，最终获得 KidSize 第四名，并在 Drop-In 项目中排名第二。
+    summary: KidSize 第四名，Drop-In 亚军。
     url: https://humanoid.robocup.org/hl-2018/results/
 
   - date: "06"
     title: 2018 KidSize 三四名决赛：Barelang FC vs ZJUDancer
     source: Barelang FC / YouTube
     kind: video
-    summary: 三四名决赛点球大战录像；Barelang FC 以 4:3 胜出，ZJUDancer 最终获得第四名。
+    summary: 三四名决赛点球大战录像，Barelang FC 4:3 胜。
     url: https://www.youtube.com/watch?v=22MWLSFS2Y4
     image: images/media/youtube-2018-third-place.jpg
 
@@ -296,14 +298,14 @@ years:
     title: 浙大有一群学生，就爱玩机器人
     source: 钱江晚报 / 网易
     kind: team
-    summary: 长篇报道 ZJUDancer 连续第三年获得世界杯亚军，以及队员重构胸腔、重写视觉代码的备赛故事。
+    summary: 长篇报道队伍世界杯三连亚，以及队员重构胸腔、重写视觉代码的备赛故事。
     url: https://www.163.com/news/article/CR7B1SBA000187VI.html
 
   - date: "07.31"
     title: RoboCup 2017 KidSize 决赛：ZJUDancer vs Rhoban
     source: Rhoban Officiel / YouTube
     kind: video
-    summary: 2017 名古屋世界杯 KidSize 决赛全场录像，ZJUDancer 连续第三年获得亚军。
+    summary: 名古屋世界杯 KidSize 决赛全场录像，ZJUDancer 第三次获世界杯亚军。
     url: https://www.youtube.com/watch?v=UStWRR1r4aU
     image: images/media/youtube-2017-final.jpg
 
@@ -311,7 +313,7 @@ years:
     title: 浙大机器人足球队在 RoboCup 伊朗公开赛再夺冠
     source: 浙江大学 / 搜狐
     kind: competition
-    summary: ZJUDancer 在伊朗公开赛决赛 4:2 战胜 MRL-HSL 夺冠，为名古屋世界杯练兵。
+    summary: 伊朗公开赛 KidSize 冠军，名次列 MRL-HSL 与 FUmanoids-Berlin United 之前。
     url: https://www.sohu.com/a/135107287_329003
 
 - year: 2016
@@ -320,24 +322,24 @@ years:
     title: RoboCup 2016 KidSize 决赛：Rhoban vs ZJUDancer
     source: Rhoban Officiel / YouTube
     kind: video
-    summary: 2016 莱比锡世界杯 KidSize 决赛全场录像，ZJUDancer 获得亚军。
+    summary: 莱比锡世界杯 KidSize 决赛全场录像，点球 4:5 负 Rhoban。
     url: https://www.youtube.com/watch?v=d8UQGfvfTlE
     image: images/media/youtube-2016-final.jpg
 
   - date: "07"
-    title: RoboCup 2016：KidSize 亚军
+    title: RoboCup 2016 莱比锡世界杯：KidSize 亚军
     source: RoboCup Humanoid League
     kind: competition
-    summary: ZJUDancer 在德国莱比锡获得 KidSize 亚军，连续第二年站上世界杯领奖台。
+    summary: 半决赛点球淘汰 CIT Brains，决赛点球 4:5 负 Rhoban，常规时间全程不败。
     url: https://humanoid.robocup.org/hl-2016/results/
 
 - year: 2015
   items:
   - date: "07"
-    title: RoboCup 2015：KidSize 亚军
+    title: RoboCup 2015 合肥世界杯：KidSize 亚军
     source: RoboCup Humanoid League
     kind: competition
-    summary: 队伍在合肥世界杯获得 KidSize 亚军，CIT Brains Kid 夺冠。
+    summary: 半决赛 2:0 胜 Rhoban，唯一负场为决赛 0:1 负 CIT Brains Kid。
     url: https://humanoid.robocup.org/hl-2015/results/
 
 - year: 2014
@@ -346,7 +348,7 @@ years:
     title: ZJUDancer 2014 世界杯参赛资格视频
     source: ZJUDancer / YouTube
     kind: video
-    summary: 2014 世界杯前的资格视频，展示机器人在标准 KidSize 场地上的行走、定位与射门。
+    summary: 世界杯资格视频：标准 KidSize 场地上的行走、定位与射门。
     url: https://www.youtube.com/watch?v=PhlA4Btuauc
     image: images/media/youtube-2014-qualification.jpg
 
@@ -356,7 +358,7 @@ years:
     title: ZJUDancer 2013 世界杯参赛资格视频
     source: ZJUDancer / YouTube
     kind: video
-    summary: 早期参赛资格视频，记录 KidSize 机器人在比赛环境中的表现。
+    summary: 早期世界杯资格视频，KidSize 机器人在比赛环境中的表现。
     url: https://www.youtube.com/watch?v=BzEzoR6S45A
     image: images/media/youtube-2013-qualification.jpg
 
@@ -366,7 +368,7 @@ years:
     title: 2010 中国公开赛 ZJUDancer 全部进球
     source: ZJUDancer / YouTube
     kind: video
-    summary: 2010 中国公开赛进球集锦，包含一场 16:0 的比赛。
+    summary: 中国公开赛进球集锦，含一场 16:0。
     url: https://www.youtube.com/watch?v=VwWJyQatD1Q
     image: images/media/youtube-2010-goals.jpg
 
@@ -374,7 +376,7 @@ years:
     title: 浙大 ZJUDancer 机器人队卫冕全国冠军
     source: 浙江大学
     kind: competition
-    summary: 队伍在鄂尔多斯以全胜战绩卫冕中国机器人大赛类人组冠军，全程攻入 25 球且一球未失。
+    summary: 鄂尔多斯单循环全胜卫冕类人组冠军，进 25 球零失球。
     url: http://www.news.zju.edu.cn/2010/0728/c758a62885/page.htm
 
 - year: 2009
@@ -383,7 +385,7 @@ years:
     title: 浙大仿人机器人世界杯赛晋级八强
     source: 浙江大学
     kind: competition
-    summary: ZJUDancer 在奥地利格拉茨晋级 RoboCup 类人组八强，创造当时中国队伍在该项目的最好成绩。
+    summary: 格拉茨世界杯 KidSize 八强：小组 D 两战全胜进 14 球零失球，1/4 决赛负该届冠军 Darmstadt Dribblers。
     url: http://www.news.zju.edu.cn/2009/0714/c758a62756/page.htm
 
 - year: 2007
@@ -392,7 +394,7 @@ years:
     title: 浙江大学夺得中国仿人机器人足球赛冠军
     source: 浙江大学
     kind: competition
-    summary: “悟空、八戒、沙僧”三台自研仿人机器人在济南夺得中国机器人大赛类人组冠军。
+    summary: 自研“悟空、八戒、沙僧”三台类人机器人在济南夺冠，小组赛 1:0 胜该届第四名 Team RO-PE。
     url: http://www.news.zju.edu.cn/2007/1105/c775a74011/page.htm
 
 - year: 2006
@@ -401,5 +403,5 @@ years:
     title: 浙大学子问鼎中国机器人大赛
     source: 浙江大学
     kind: team
-    summary: 队伍从 2006 年 7 月开始研发类人机器人，首台机器人命名为“KingKong”，首次参赛即获类人组技术挑战赛亚军。
+    summary: 2006 年 7 月起研发类人机器人，首台命名“KingKong”，首次参赛获类人组技术挑战赛亚军。
     url: http://www.news.zju.edu.cn/2006/1011/c3234a207867/page.htm
