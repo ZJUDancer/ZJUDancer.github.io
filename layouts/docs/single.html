@@ -25,8 +25,18 @@
         {{- with .Description }}
           <p class="docs-lead">{{ . }}</p>
         {{- end }}
+        {{ partial "docs/meta.html" . }}
         {{ partial "docs/downloads.html" . }}
       </header>
+
+      {{- if gt (len .Fragments.Headings) 0 }}
+      <details class="docs-mobile-toc">
+        <summary>本文目录</summary>
+        <div class="docs-mobile-toc-body">
+          {{ .TableOfContents | replaceRE `id="TableOfContents"` "" | safeHTML }}
+        </div>
+      </details>
+      {{- end }}
 
       <div class="post-content docs-post-content" id="post-content">
         {{ .Content }}
@@ -52,7 +62,7 @@
 {{ end }}
 
 {{ define "toc" }}
-{{- if .TableOfContents }}
+{{- if gt (len .Fragments.Headings) 0 }}
 <section class="toc-section" id="toc-section">
   <div class="toc-holder">
     <h5 class="text-center ps-3">目录</h5>

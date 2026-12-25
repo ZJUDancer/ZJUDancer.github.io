@@ -51,7 +51,7 @@
       <div class="docs-card-grid">
         {{- range $pages }}
           <a class="docs-card" href="{{ .RelPermalink }}">
-            <span class="docs-card-kicker">{{ .CurrentSection.Title }}</span>
+            <span class="docs-card-kicker">{{ .CurrentSection.Title }}{{- if eq .Params.docStatus "draft" }}<span class="docs-card-status">草稿</span>{{ end }}</span>
             <h2>{{ .Title }}</h2>
             {{- with .Description }}
               <p>{{ . }}</p>

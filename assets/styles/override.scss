@@ -941,6 +941,83 @@ body.type-docs {
     color: rgba(get-light-color('text-color'), 0.85);
   }
 
+  .docs-draft-notice {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+    margin-top: 1rem;
+    padding: 0.72rem 0.9rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #92400e;
+    background-color: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(217, 119, 6, 0.24);
+    border-left: 4px solid #d97706;
+    border-radius: 8px;
+
+    strong {
+      flex: none;
+      margin-top: 0.1rem;
+      padding: 0.02rem 0.45rem;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #fff;
+      background-color: #b45309;
+      border-radius: 999px;
+    }
+  }
+
+  .docs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: 1rem 0 0;
+    padding: 0.62rem 0.8rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    background-color: rgba(get-light-color('accent-color'), 0.04);
+    border: 1px solid rgba(get-light-color('text-color'), 0.1);
+    border-radius: 9px;
+
+    > div {
+      display: flex;
+      gap: 0.38rem;
+      align-items: baseline;
+      min-width: 0;
+    }
+
+    dt {
+      flex: none;
+      font-weight: 600;
+      color: rgba(get-light-color('text-color'), 0.62);
+    }
+
+    dd {
+      margin: 0;
+      color: rgba(get-light-color('text-color'), 0.9);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .docs-status {
+    display: inline-block;
+    padding: 0.05rem 0.48rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.5;
+    border-radius: 999px;
+
+    &.docs-status-review {
+      color: get-light-color('accent-color');
+      background-color: rgba(get-light-color('accent-color'), 0.1);
+    }
+
+    &.docs-status-draft {
+      color: #92400e;
+      background-color: rgba(245, 158, 11, 0.16);
+    }
+  }
+
   .docs-breadcrumb {
     display: flex;
     flex-wrap: wrap;
@@ -995,11 +1072,24 @@ body.type-docs {
     .mermaid {
       margin: 1.5rem 0;
       overflow-x: auto;
+      overflow-y: hidden;
       background: transparent !important;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
 
       svg {
+        display: block;
+        margin: 0 auto;
         max-width: 100%;
         height: auto;
+      }
+
+      &.is-scrollable {
+        padding-bottom: 0.35rem;
+
+        svg {
+          margin: 0;
+        }
       }
     }
 
@@ -1011,6 +1101,98 @@ body.type-docs {
     table {
       display: block;
       overflow-x: auto;
+    }
+  }
+
+  .docs-diagram-frame {
+    margin: 1.5rem 0;
+
+    .mermaid {
+      margin: 0;
+      padding-bottom: 0.15rem;
+    }
+  }
+
+  .docs-diagram-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.65rem;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: rgba(get-light-color('text-color'), 0.62);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .docs-diagram-zoom {
+    padding: 0.22rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: get-light-color('accent-color');
+    background-color: rgba(get-light-color('accent-color'), 0.08);
+    border: 1px solid rgba(get-light-color('accent-color'), 0.25);
+    border-radius: 999px;
+
+    &:hover,
+    &:focus-visible {
+      background-color: rgba(get-light-color('accent-color'), 0.16);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .docs-mobile-toc {
+    display: none;
+    margin-top: 1.25rem;
+    background-color: rgba(get-light-color('accent-color'), 0.05);
+    border: 1px solid rgba(get-light-color('accent-color'), 0.2);
+    border-radius: 10px;
+
+    summary {
+      padding: 0.7rem 0.9rem;
+      font-weight: 600;
+      color: get-light-color('accent-color');
+      cursor: pointer;
+      user-select: none;
+    }
+
+    &[open] summary {
+      border-bottom: 1px solid rgba(get-light-color('accent-color'), 0.16);
+    }
+
+    .docs-mobile-toc-body {
+      padding: 0.55rem 0.9rem 0.75rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.05rem;
+    }
+
+    ul ul {
+      margin-top: 0.15rem;
+    }
+
+    li {
+      margin: 0.2rem 0;
+    }
+
+    a {
+      color: get-light-color('accent-color');
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        text-decoration: underline;
+      }
     }
   }
 
@@ -1106,6 +1288,19 @@ body.type-docs {
     color: get-light-color('accent-color');
     letter-spacing: 0.06em;
     text-transform: uppercase;
+
+    .docs-card-status {
+      display: inline-block;
+      margin-left: 0.45rem;
+      padding: 0 0.34rem;
+      font-size: 0.68rem;
+      line-height: 1.55;
+      color: #92400e;
+      letter-spacing: 0;
+      text-transform: none;
+      background-color: rgba(245, 158, 11, 0.18);
+      border-radius: 999px;
+    }
   }
 
   .docs-card-action {
@@ -1261,6 +1456,95 @@ body.type-docs {
         background-color: rgba(get-light-color('accent-color'), 0.08);
         border-left-color: get-light-color('accent-color');
       }
+
+      .docs-nav-badge {
+        display: inline-block;
+        margin-left: 0.4rem;
+        padding: 0 0.32rem;
+        font-size: 0.68rem;
+        font-weight: 600;
+        line-height: 1.55;
+        color: #92400e;
+        white-space: nowrap;
+        vertical-align: 0.05em;
+        background-color: rgba(245, 158, 11, 0.18);
+        border-radius: 999px;
+      }
+    }
+  }
+
+  .toc-section .toc-holder {
+    max-height: calc(100vh - 5.5rem);
+    padding-bottom: 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .docs-diagram-dialog {
+    width: 94vw;
+    max-width: 1400px;
+    max-height: 92vh;
+    padding: 0;
+    color: get-light-color('text-color');
+    background-color: get-light-color('bg-primary');
+    border: 1px solid rgba(get-light-color('text-color'), 0.16);
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+
+    &::backdrop {
+      background-color: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(2px);
+    }
+  }
+
+  .docs-diagram-dialog-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    background-color: inherit;
+    border-bottom: 1px solid rgba(get-light-color('text-color'), 0.12);
+    border-radius: 14px 14px 0 0;
+  }
+
+  .docs-diagram-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    button {
+      padding: 0.3rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: inherit;
+      background-color: rgba(get-light-color('accent-color'), 0.08);
+      border: 1px solid rgba(get-light-color('accent-color'), 0.25);
+      border-radius: 8px;
+
+      &:hover,
+      &:focus-visible {
+        background-color: rgba(get-light-color('accent-color'), 0.18);
+      }
+    }
+  }
+
+  .docs-diagram-dialog-body {
+    max-height: calc(92vh - 4rem);
+    padding: 1rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+
+    svg {
+      display: block;
+      height: auto;
+      margin: 0 auto;
     }
   }
 
@@ -1269,8 +1553,17 @@ body.type-docs {
       grid-template-columns: 1fr;
     }
 
+    .docs-list-content {
+      padding-right: 1rem !important;
+      padding-left: 1rem !important;
+    }
+
     .docs-article {
       padding: 1.5rem 1.25rem 2rem;
+    }
+
+    .docs-mobile-toc {
+      display: block;
     }
 
     .docs-pager {
@@ -1309,6 +1602,98 @@ html[data-theme='dark'] {
     .docs-breadcrumb,
     .docs-sidebar-note {
       color: rgba(get-dark-color('text-color'), 0.78);
+    }
+
+    .docs-draft-notice {
+      color: #fde68a;
+      background-color: rgba(245, 158, 11, 0.12);
+      border-color: rgba(251, 191, 36, 0.28);
+      border-left-color: #fbbf24;
+
+      strong {
+        color: #111827;
+        background-color: #fbbf24;
+      }
+    }
+
+    .docs-meta {
+      background-color: rgba(get-dark-color('accent-color'), 0.07);
+      border-color: rgba(get-dark-color('text-color'), 0.14);
+
+      dt {
+        color: rgba(get-dark-color('text-color'), 0.62);
+      }
+
+      dd {
+        color: rgba(get-dark-color('text-color'), 0.88);
+      }
+    }
+
+    .docs-status {
+      &.docs-status-review {
+        color: get-dark-color('accent-color');
+        background-color: rgba(get-dark-color('accent-color'), 0.12);
+      }
+
+      &.docs-status-draft {
+        color: #fcd34d;
+        background-color: rgba(245, 158, 11, 0.16);
+      }
+    }
+
+    .docs-card-kicker .docs-card-status,
+    .docs-nav li a .docs-nav-badge {
+      color: #fcd34d;
+      background-color: rgba(245, 158, 11, 0.18);
+    }
+
+    .docs-mobile-toc {
+      background-color: rgba(get-dark-color('accent-color'), 0.08);
+      border-color: rgba(get-dark-color('accent-color'), 0.24);
+
+      summary,
+      a {
+        color: get-dark-color('accent-color');
+      }
+
+      &[open] summary {
+        border-bottom-color: rgba(get-dark-color('accent-color'), 0.2);
+      }
+    }
+
+    .docs-diagram-tools {
+      color: rgba(get-dark-color('text-color'), 0.62);
+    }
+
+    .docs-diagram-zoom {
+      color: get-dark-color('accent-color');
+      background-color: rgba(get-dark-color('accent-color'), 0.1);
+      border-color: rgba(get-dark-color('accent-color'), 0.28);
+
+      &:hover,
+      &:focus-visible {
+        background-color: rgba(get-dark-color('accent-color'), 0.18);
+      }
+    }
+
+    .docs-diagram-dialog {
+      color: get-dark-color('text-color');
+      background-color: get-dark-color('bg-primary');
+      border-color: rgba(get-dark-color('text-color'), 0.18);
+    }
+
+    .docs-diagram-dialog-head {
+      border-bottom-color: rgba(get-dark-color('text-color'), 0.14);
+    }
+
+    .docs-diagram-dialog-actions button {
+      background-color: rgba(get-dark-color('accent-color'), 0.1);
+      border-color: rgba(get-dark-color('accent-color'), 0.28);
+
+      &:hover,
+      &:focus-visible {
+        background-color: rgba(get-dark-color('accent-color'), 0.18);
+      }
     }
 
     .docs-downloads {
