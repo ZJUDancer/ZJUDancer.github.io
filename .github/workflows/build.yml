@@ -18,7 +18,7 @@ jobs:
 
       # 缓存 npm 下载缓存与 Hugo 模块/图片处理缓存，避免每次构建全量重下重处理
       - name: Cache npm and Hugo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.npm
