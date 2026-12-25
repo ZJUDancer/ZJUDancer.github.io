@@ -10,8 +10,12 @@ run = ["hugo mod tidy", "hugo mod npm pack", "npm install"]
 
 [tasks.build]
 description = "Build Hugo site"
-depends = ["install"]
+depends = ["install", "check-docs"]
 run = "hugo --gc --minify"
+
+[tasks.check-docs]
+description = "Check docs metadata, links, and Markdown hygiene"
+run = "node scripts/check-docs.mjs"
 
 # 本地预览与线上都在根路径：线上是组织站点 https://zjudancer.github.io/，
 # 本地由 config/development/hugo.yaml 固定为 http://localhost:1313/。

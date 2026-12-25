@@ -35,6 +35,11 @@ if (process.env.FEATURE_MATH === '1' && document.body.classList.contains('type-d
   import('./math')
 }
 
+// 文档页专用：Mermaid 宽图保持可读宽度，并支持横向滚动/弹窗放大。
+if (document.body.classList.contains('type-docs')) {
+  import('./docs')
+}
+
 if (process.env.FEATURE_EMBEDPDF === '1') {
   import('./embedpdf')
 }

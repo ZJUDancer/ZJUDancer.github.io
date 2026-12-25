@@ -16,7 +16,7 @@
     {{ end }}
   </head>
 
-  <body class="type-{{ .Page.Type }} kind-{{ .Page.Kind }}" data-bs-spy="scroll" data-bs-target="#TableOfContents" data-bs-offset="80">
+  <body class="type-{{ .Page.Type }} kind-{{ .Page.Kind }}">
     <div class="container-fluid bg-secondary wrapper">
       {{ block "navbar" . }} {{ end }}
       {{ block "sidebar" . }} {{ end }}

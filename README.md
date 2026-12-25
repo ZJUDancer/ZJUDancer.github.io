@@ -33,6 +33,14 @@ mise run build
 
 中文和英文内容分别在 `data/zh-cn/` 与 `data/en/`，修改时请保持同步。文档使用 page bundle，正文写在对应目录的 `index.md`，图片和 PDF 放在同一目录。
 
+文档页 front matter 需包含 `lastUpdated`、`maintainer`、`appliesTo`、`docStatus`（`review` 或 `draft`）；未确认的维护人和适用版本写“待确认”。未完稿页面可加 `draft: true` 和 `hidden: true` 退出公开构建，已合并页面用 `aliases` 保留旧地址。公开文档不得写入口令、个人邮箱或含个人信息的截图；仅调整元数据的 `draft` 不等于保密。
+
+提交前可单独运行文档检查；`mise run build` 也会自动先执行它：
+
+```bash
+mise run check-docs
+```
+
 `public/` 是构建产物，请勿手动修改。
 
 ## 部署

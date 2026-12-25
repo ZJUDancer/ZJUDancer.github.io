@@ -54,6 +54,9 @@
     "typeit": "^8.8.7"
   },
   "name": "zjudancer-website",
+  "scripts": {
+    "check:docs": "node scripts/check-docs.mjs"
+  },
   "version": "0.1.0",
   "workspaces": [
     "packages/hugoautogen"
