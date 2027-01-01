@@ -20,6 +20,13 @@
       <p class="awards-intro text-center">{{ . | markdownify }}</p>
     {{ end }}
 
+    {{ with .chinaHsl }}
+      <p class="china-hsl-reference text-center">
+        {{ .text }}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .ariaLabel }}">{{ .linkText }}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      </p>
+    {{ end }}
+
     {{/* 赛事类型筛选栏：默认 ALL。只有该类型下确实有记录时才生成按钮。
          按钮上的数字是各类型的记录条数。 */}}
     {{ if gt (len $types) 1 }}

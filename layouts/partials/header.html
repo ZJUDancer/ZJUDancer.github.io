@@ -18,6 +18,18 @@
 
 {{ partial "helpers/style-bundle.html" . }}
 
+{{/* 首页资料站文字链接与媒体页排版使用独立样式，避免与文档页样式改动耦合。 */}}
+{{ if .IsHome }}
+  {{ with resources.Get "styles/china-hsl.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+  {{ end }}
+{{ end }}
+{{ if eq .Type "media" }}
+  {{ with resources.Get "styles/media-page.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+  {{ end }}
+{{ end }}
+
 <!--================= fab-icon =========================-->
 {{/* add favicon only if the site author has provided the the favicon */}}
 {{ if site.Params.logo.favicon }}

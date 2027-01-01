@@ -16,6 +16,13 @@ section:
 # One-line description shown above the table
 intro: "The score stops at the final whistle; we keep moving. Every result is where the next match begins."
 
+# Plain-text archive link between the section introduction and the filters.
+chinaHsl:
+  text: "For Chinese team profiles and historical results, visit"
+  linkText: "RoboCup China HSL"
+  ariaLabel: "Visit RoboCup China HSL for Chinese team profiles and historical results (opens in a new tab)"
+  url: "https://robocup-china-hsl.github.io/"
+
 # Competition types used by the filter bar above the table.
 # Tabs are generated from this list, in this order, and a tab only shows up when
 # at least one record uses that type. A record without a known type falls back to "other".

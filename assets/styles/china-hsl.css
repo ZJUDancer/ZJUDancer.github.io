@@ -1,0 +1,36 @@
+/* Plain-text China HSL reference in the Awards introduction. */
+.china-hsl-reference {
+  margin: 0.75rem auto 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.china-hsl-reference a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  color: #0e7490;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.china-hsl-reference a:hover {
+  color: #155e75;
+}
+
+.china-hsl-reference a:focus-visible {
+  outline: 2px solid #0891b2;
+  outline-offset: 3px;
+}
+
+.china-hsl-reference i {
+  font-size: 0.75rem;
+}
+
+html[data-theme='dark'] .china-hsl-reference a {
+  color: #22d3ee;
+}
+
+html[data-theme='dark'] .china-hsl-reference a:hover {
+  color: #67e8f9;
+}

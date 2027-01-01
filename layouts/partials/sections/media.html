@@ -1,7 +1,6 @@
-{{/* 媒体（/media/）：与获奖记录同一套设计语言——类型筛选栏 + 总计 + 统计表，按时间倒序。
-     外层 wrapper 同时挂 .accomplishments-section，复用其筛选/表格/总计样式（含深色主题）。
-     频道入口做成与筛选按钮同形的胶囊链接；有配图的报道在标题前显示小缩略图。
-     数据见 data/<语言>/sections/media.yaml；years 与组内 items 均按时间倒序书写，直接顺序展开。 */}}
+{{/* 媒体（/media/）：一句页面说明、视频账号文字链接、类型筛选和统计表。
+     表格将来源与类型放在标题下，避免单独的类型列和重复统计。数据见
+     data/<语言>/sections/media.yaml；years 与组内 items 均按时间倒序书写。 */}}
 {{ $sectionID := replace (lower .section.name) " " "-" }}
 {{ if .section.id }}
   {{ $sectionID = .section.id }}
@@ -32,19 +31,19 @@
     {{ end }}
 
     {{ with .channels }}
-      <p class="media-channels-head"><strong>{{ .title }}</strong>　{{ .intro }}</p>
       <div class="media-channels">
-        {{ range .items }}
-          <a class="award-filter-btn media-channel-pill" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .description }}">
-            <i class="{{ .icon }}" aria-hidden="true"></i>
-            <span class="award-filter-name">{{ .platform }} · {{ .handle }}</span>
-            <i class="fa-solid fa-arrow-up-right-from-square award-link-icon" aria-hidden="true"></i>
-          </a>
-        {{ end }}
+        <span class="media-channels-title">{{ .title }}</span>
+        <div class="media-channel-links">
+          {{ range .items }}
+            <a class="media-channel-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer" title="{{ .platform }} · {{ .handle }}">
+              <i class="{{ .icon }}" aria-hidden="true"></i>
+              <span>{{ .platform }}</span>
+            </a>
+          {{ end }}
+        </div>
       </div>
     {{ end }}
 
-    {{/* 报道类型筛选栏：默认全部；按钮上的数字是该类型的报道条数。 */}}
     <div class="awards-filter" role="group" aria-label="{{ .section.name }}">
       <button type="button" class="award-filter-btn is-active" data-filter="all" aria-pressed="true">
         <span class="award-filter-name">{{ .labels.all }}</span>
@@ -61,31 +60,12 @@
       {{ end }}
     </div>
 
-    {{/* 各类型条数总计；前端筛选时由 JS 重算。 */}}
-    <div class="awards-summary">
-      {{ range $kind, $name := $categories }}
-        {{ $n := len (where $items "kind" $kind) }}
-        {{ if gt $n 0 }}
-          <span class="award-total" data-media-row="{{ $kind }}">
-            <i class="{{ index $icons $kind }}" aria-hidden="true"></i>
-            <span class="award-label">{{ $name }}</span>
-            <strong class="award-count" data-media-count="{{ $kind }}">{{ $n }}</strong>
-          </span>
-        {{ end }}
-      {{ end }}
-      <span class="award-total award-total-all">
-        <span class="award-label">{{ .labels.total }}</span>
-        <strong class="award-count" data-media-count="total">{{ len $items }}</strong>
-      </span>
-    </div>
-
     <div class="table-responsive">
       <table class="awards-table media-table">
         <thead>
           <tr>
             <th scope="col" class="col-date">{{ .labels.date }}</th>
             <th scope="col" class="col-title">{{ .labels.title }}</th>
-            <th scope="col" class="col-kind">{{ .labels.kind }}</th>
             <th scope="col" class="col-summary">{{ .labels.summary }}</th>
           </tr>
         </thead>
@@ -108,14 +88,11 @@
                   {{ else }}
                     <span class="media-thumb-sm media-thumb-ph" aria-hidden="true"><i class="{{ index $icons $item.kind | default "fa-regular fa-newspaper" }}"></i></span>
                   {{ end }}
-                  <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" title="{{ $item.title }}">{{ $item.title }}<i class="fa-solid fa-arrow-up-right-from-square award-link-icon" aria-hidden="true"></i></a>
+                  <div class="media-entry-body">
+                    <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" title="{{ $item.title }}">{{ $item.title }}<i class="fa-solid fa-arrow-up-right-from-square award-link-icon" aria-hidden="true"></i></a>
+                    <span class="media-entry-meta">{{ $item.source }} · {{ index $categories $item.kind | default $item.kind }}</span>
+                  </div>
                 </div>
-              </td>
-              <td>
-                <span class="media-kind">
-                  <i class="{{ index $icons $item.kind | default "fa-regular fa-newspaper" }}" aria-hidden="true"></i>
-                  <span>{{ index $categories $item.kind | default $item.kind }}</span>
-                </span>
               </td>
               <td class="award-note">{{ $item.summary }}</td>
             </tr>
@@ -134,29 +111,10 @@
         }
 
         var rows = Array.prototype.slice.call(section.querySelectorAll('.media-table tbody tr'));
-        var countEls = {};
-        Array.prototype.forEach.call(section.querySelectorAll('[data-media-count]'), function (el) {
-          countEls[el.getAttribute('data-media-count')] = el;
-        });
 
         function render(filter) {
-          var counts = { total: 0 };
           rows.forEach(function (row) {
-            var kind = row.getAttribute('data-media-kind');
-            var visible = filter === 'all' || kind === filter;
-            row.hidden = !visible;
-            if (!visible) {
-              return;
-            }
-            counts[kind] = (counts[kind] || 0) + 1;
-            counts.total += 1;
-          });
-
-          Object.keys(countEls).forEach(function (key) {
-            countEls[key].textContent = counts[key] || 0;
-          });
-          Array.prototype.forEach.call(section.querySelectorAll('[data-media-row]'), function (el) {
-            el.hidden = !(counts[el.getAttribute('data-media-row')] || 0);
+            row.hidden = filter !== 'all' && row.getAttribute('data-media-kind') !== filter;
           });
         }
 

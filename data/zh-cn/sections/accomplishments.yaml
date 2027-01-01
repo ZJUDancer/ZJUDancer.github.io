@@ -16,6 +16,13 @@ section:
 # 表格上方的一句话说明
 intro: 比分停在终场，队伍继续向前。每一行成绩，都是下一场的起点。
 
+# 放在版块介绍与筛选栏之间的中国赛资料站文字链接。
+chinaHsl:
+  text: "国内队伍资料与历年比赛成绩，见"
+  linkText: "RoboCup China HSL"
+  ariaLabel: "查看 RoboCup China HSL 的国内队伍资料与历年比赛成绩（在新标签页打开）"
+  url: "https://robocup-china-hsl.github.io/"
+
 # 表格上方筛选栏使用的赛事类型。
 # 筛选按钮按此顺序生成，且只有该类型下确实有记录时才会出现；
 # 记录中未指定或未列出的 type 会归入 other 分类。

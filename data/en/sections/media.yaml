@@ -11,16 +11,14 @@ section:
   template: sections/media.html
 
 # One-line introduction above the table
-intro: Reports and footage featuring ZJUDancer, newest first; results follow the organisers' official pages. Click an entry title to read the original, click a kind to filter the table.
+intro: News reports and videos featuring ZJUDancer, newest first.
 
 # Fixed text used by the filter bar and the table
 labels:
   all: All entries
   date: Date
   title: Entry
-  kind: Kind
   summary: Summary
-  total: Entries
 
 # Story types
 categories:
@@ -29,20 +27,17 @@ categories:
   alumni: People & alumni
   video: Video
 
-# Official video accounts, rendered as pill links shaped like the filter buttons.
+# Official video accounts, shown as plain text links above the filters.
 channels:
-  title: Official video channels
-  intro: Match footage, skills reels and team updates land here first.
+  title: Video accounts
   items:
   - platform: Bilibili
     handle: ZJUDancer Robot Football Team
-    description: Match recordings, skills demos and training clips
     url: https://space.bilibili.com/3546773001866106
     icon: fab fa-bilibili
 
   - platform: YouTube
     handle: "@ZJUDancer"
-    description: International match footage, qualification videos and finals
     url: https://www.youtube.com/@ZJUDancer
     icon: fab fa-youtube
 

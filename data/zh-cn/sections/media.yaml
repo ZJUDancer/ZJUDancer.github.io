@@ -11,16 +11,14 @@ section:
   template: sections/media.html
 
 # 页面正文上方的一句话说明
-intro: ZJUDancer 的公开报道与影像资料，按时间倒序收录，赛果以主办方官方页面为准。点击报道标题阅读原文，点击类型筛选表格。
+intro: 本页收录 ZJUDancer 相关的新闻报道和比赛录像，按时间倒序排列。
 
 # 表格与筛选栏的固定文案
 labels:
   all: 全部报道
   date: 时间
   title: 报道
-  kind: 类型
   summary: 摘要
-  total: 记录条数
 
 # 报道类型
 categories:
@@ -29,20 +27,17 @@ categories:
   alumni: 人物与校友
   video: 影像资料
 
-# 官方影像账号：做成与筛选按钮同形的胶囊入口，放在筛选栏上方。
+# 视频账号以普通文字链接放在筛选栏上方。
 channels:
-  title: 官方影像频道
-  intro: 比赛录像、技能展示和队伍日常，会先在这里更新。
+  title: 视频账号
   items:
   - platform: Bilibili
     handle: ZJUDancer机器人足球队
-    description: 比赛录像、技能展示与队内训练片段
     url: https://space.bilibili.com/3546773001866106
     icon: fab fa-bilibili
 
   - platform: YouTube
     handle: "@ZJUDancer"
-    description: 国际赛事录像、资格视频与历年决赛
     url: https://www.youtube.com/@ZJUDancer
     icon: fab fa-youtube
 
