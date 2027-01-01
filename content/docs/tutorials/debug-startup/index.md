@@ -1,6 +1,6 @@
 ---
 title: "调试启动"
-description: "调试启动时的常用命令。"
+description: "调试启动常用命令。"
 weight: 8
 lastUpdated: "2026-12-24"
 maintainer: "待确认"

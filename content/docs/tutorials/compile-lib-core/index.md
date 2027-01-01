@@ -1,6 +1,6 @@
 ---
 title: "编译 lib 和 core"
-description: "编译 lib 和 core、配置 ROS 环境的操作说明。"
+description: "lib 和 core 的编译与 ROS 环境配置。"
 weight: 6
 lastUpdated: "2026-12-24"
 maintainer: "待确认"

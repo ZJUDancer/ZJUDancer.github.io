@@ -1,6 +1,6 @@
 ---
 title: "标定内外参"
-description: "新机器人内外参标定的操作步骤。"
+description: "相机内参修改与外参标定步骤。"
 weight: 11
 lastUpdated: "2026-12-24"
 maintainer: "待确认"
@@ -8,7 +8,7 @@ appliesTo: "待确认"
 docStatus: "draft"
 ---
 
-> **复核提醒：** 本文尚在复核，标定前请先核对机器人型号与相机配置。
+开始标定前，先确认机器人型号和相机配置。
 
 ## Step 1：让机器人站起来并保证项目能够正常工作
 

@@ -1,6 +1,6 @@
 ---
 title: "Planner 路径规划模块"
-description: "dplanner 路径规划与步态相关变量的代码阅读笔记。"
+description: "路径规划主流程与关键函数。"
 weight: 3
 lastUpdated: "2026-12-24"
 maintainer: "待确认"
@@ -131,7 +131,7 @@ A点(球)，B点(目标点)，P点(机器人)，分别调用全局坐标系下�
 
 遥控器消息初始化
 
-> **待确认**：`joy_msg.lt = 1.0` 的设定依据请维护人确认。
+`joy_msg.lt = 1.0` 的设定依据尚未确认，修改前请先询问维护人。
 
 ### 6. kick_cost：踢球代价计算（Line 329–357）
 

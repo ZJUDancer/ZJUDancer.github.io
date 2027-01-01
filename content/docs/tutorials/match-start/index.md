@@ -1,6 +1,6 @@
 ---
 title: "B-Human 实机启动与上场"
-description: "B-Human 实机比赛现场速查：前置条件、运行状态确认、三步启动、裁判盒操作与上场位置。"
+description: "比赛前的检查、程序启动、裁判盒操作与上场位置。"
 weight: 10
 lastUpdated: "2026-12-25"
 maintainer: "待确认"

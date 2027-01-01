@@ -1,6 +1,6 @@
 ---
 title: "新机器人基础配置指南"
-description: "拿到新机器人后的基础配置、联网和常用软件安装。"
+description: "新机器人的网络配置与常用软件安装。"
 weight: 2
 lastUpdated: "2026-12-24"
 maintainer: "待确认"
@@ -9,10 +9,9 @@ docStatus: "review"
 aliases: ["/docs/tutorials/robot-software/"]
 ---
 
-拿到一台新机器人后，按照下面步骤依次完成基础配置、联网和常用软件安装。
-前提条件：启动机器人（可参考 [机器人开关机及手柄操作](/docs/tutorials/power-controller/)），然后用 HDMI 线将机器人连接到显示屏。
+先启动机器人并用 HDMI 线连接显示屏，开关机方法见[《机器人开关机及手柄操作》](/docs/tutorials/power-controller/)。随后按下面顺序配置网络和常用软件。
 
-> 说明：Wi-Fi 名称与口令、机器人固定 IP、ToDesk 等远程连接凭据不在公开文档中记录，请向负责队员获取。下文命令中的 `软件包.deb` 为模板占位符，请替换为实际下载的文件名。
+Wi-Fi 名称与口令、固定 IP 和远程连接凭据请向负责队员获取。命令中的 `软件包.deb` 需要替换成实际下载的文件名。
 
 ## 1. 连接网络
 

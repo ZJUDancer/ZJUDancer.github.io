@@ -1,6 +1,6 @@
 ---
 title: "用 SSH 连接机器人"
-description: "用 SSH 连接机器人的配置与操作。"
+description: "使用 SSH 连接机器人。"
 weight: 4
 lastUpdated: "2026-12-24"
 maintainer: "待确认"

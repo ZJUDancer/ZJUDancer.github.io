@@ -1,6 +1,6 @@
 ---
 title: "B-Human 部署与实机启动流程"
-description: "面向 Booster K1 的 B-Human coderelease2026 部署与实机启动指南，涵盖固件、编译、登记、网络、安装、部署及上场流程。"
+description: "Booster K1 的 B-Human coderelease2026 部署与启动流程。"
 weight: 1
 lastUpdated: "2026-12-25"
 maintainer: "待确认"
@@ -8,9 +8,9 @@ appliesTo: "B-Human coderelease2026 · Booster K1 · 固件 v1.7.1"
 docStatus: "review"
 ---
 
-## 来源与适用范围
+## 版本与参考资料
 
-本文依据队内最新学习资料《bhuman部署与实机启动流程》（2026-12-25）整理，面向 **B-Human coderelease2026** 与 **Booster K1**。命令和参数以该资料为准；如与上游版本存在差异，请以 [B-Human 官方文档](https://docs.b-human.de/coderelease2026/) 和负责队员的确认结果为准。
+以下流程适用于 B-Human coderelease2026 和 Booster K1，依据队内 2026-12-25 的部署记录整理。命令或参数如与上游文档不一致，先核对 [B-Human 官方文档](https://docs.b-human.de/coderelease2026/)，再向负责队员确认。
 
 - [B-Human coderelease2026 官方文档](https://docs.b-human.de/coderelease2026/)
 - [ZJUDancer/B-Human 仓库](https://github.com/ZJUDancer/B-Human)
@@ -18,7 +18,7 @@ docStatus: "review"
 
 ## 快速流程概览
 
-快速上手可按克隆仓库、安装电脑依赖、编译、部署、启动比赛 5 步进行；首次完整部署还包括固件确认、机器人登记、无线网络配置、安装与运行确认。完整流程按 0–9 编排：
+首次配置按下面 0–9 步执行。已经配好环境、只需更新程序时，从第 3 步编译开始。
 
 0. 确认机器人固件为 v1.7.1。
 1. 克隆 Dancer 版 B-Human 仓库。

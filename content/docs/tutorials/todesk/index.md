@@ -1,6 +1,6 @@
 ---
 title: "使用 ToDesk 连接机器人"
-description: "用 ToDesk 远程连接机器人的步骤。"
+description: "使用 ToDesk 远程连接机器人。"
 weight: 3
 lastUpdated: "2026-12-24"
 maintainer: "待确认"

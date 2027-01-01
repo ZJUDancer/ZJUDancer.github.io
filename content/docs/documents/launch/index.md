@@ -1,6 +1,6 @@
 ---
 title: "Launch 启动脚本模块"
-description: "dlaunch 启动文件与节点组合方式的代码阅读笔记。"
+description: "启动文件、节点组合与进程配置。"
 weight: 8
 lastUpdated: "2026-12-24"
 maintainer: "待确认"
@@ -8,8 +8,9 @@ appliesTo: "待确认"
 docStatus: "review"
 ---
 
-## 概述
-`dlaunch` 模块通过一系列 `.launch` 文件，将 `dvision`、`dmotion`、`dbehavior`、`dnetwork`、`dancer_io` 等子系统进行组合。从代码实现来看，该模块依赖 ROS 原生的 `<include>`、`<node>`、`<param>`、`<rosparam>` 以及 `<env>` 标签来组织节点启动与参数加载逻辑。
+## 启动文件
+
+`dlaunch` 用 `.launch` 文件组合 `dvision`、`dmotion`、`dbehavior`、`dnetwork` 和 `dancer_io`。节点启动与参数加载主要通过 ROS 的 `<include>`、`<node>`、`<param>`、`<rosparam>` 和 `<env>` 标签完成。
 
 ---
 

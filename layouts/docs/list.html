@@ -32,34 +32,33 @@
     {{- end }}
 
     {{- if .Sections }}
-      <div class="docs-card-grid docs-card-grid-sections">
+      <nav class="docs-index-list" aria-label="文档分类">
         {{- range .Sections.ByWeight }}
-          <a class="docs-card" href="{{ .RelPermalink }}">
-            <span class="docs-card-kicker">{{ len .RegularPages }} 篇文档</span>
-            <h2>{{ .Title }}</h2>
+          <a class="docs-index-item" href="{{ .RelPermalink }}">
+            <div class="docs-index-heading">
+              <h2>{{ .Title }}</h2>
+              <span class="docs-index-count">{{ len .RegularPages }} 篇</span>
+            </div>
             {{- with .Description }}
               <p>{{ . }}</p>
             {{- end }}
-            <span class="docs-card-action">进入目录 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </a>
         {{- end }}
-      </div>
+      </nav>
     {{- end }}
 
     {{- $pages := where .RegularPages.ByWeight "Params.hidden" "!=" true }}
     {{- if $pages }}
-      <div class="docs-card-grid">
+      <nav class="docs-index-list" aria-label="当前目录文档">
         {{- range $pages }}
-          <a class="docs-card" href="{{ .RelPermalink }}">
-            <span class="docs-card-kicker">{{ .CurrentSection.Title }}{{- if eq .Params.docStatus "draft" }}<span class="docs-card-status">草稿</span>{{ end }}</span>
+          <a class="docs-index-item" href="{{ .RelPermalink }}">
             <h2>{{ .Title }}</h2>
             {{- with .Description }}
               <p>{{ . }}</p>
             {{- end }}
-            <span class="docs-card-action">阅读 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </a>
         {{- end }}
-      </div>
+      </nav>
     {{- end }}
   </div>
 </section>

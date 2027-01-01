@@ -1,33 +1,4 @@
-{{- $status := .Params.docStatus | default "review" -}}
-{{- $labels := dict
-  "review" "整理稿 · 待责任人复核"
-  "draft" "草稿 · 整理中"
--}}
-{{- $statusLabel := index $labels $status | default $status -}}
-{{- $maintainer := .Params.maintainer | default "待确认" -}}
-{{- $appliesTo := .Params.appliesTo | default "待确认" -}}
-{{- $lastUpdated := .Params.lastUpdated | default "待确认" -}}
-{{- if eq $status "draft" }}
-<aside class="docs-draft-notice" role="note" aria-label="草稿提示">
-  <strong>草稿</strong>
-  <span>本文仍在整理，技术细节与操作步骤可能尚未经维护人复核，请勿直接作为操作或技术依据。</span>
-</aside>
+{{- $lastUpdated := .Params.lastUpdated | default "" -}}
+{{- if and $lastUpdated (ne $lastUpdated "待确认") }}
+<p class="docs-updated">更新于 <time datetime="{{ $lastUpdated }}">{{ $lastUpdated }}</time></p>
 {{- end }}
-<dl class="docs-meta" aria-label="文档信息">
-  <div>
-    <dt>维护人</dt>
-    <dd>{{ $maintainer }}</dd>
-  </div>
-  <div>
-    <dt>适用版本</dt>
-    <dd>{{ $appliesTo }}</dd>
-  </div>
-  <div>
-    <dt>最后更新</dt>
-    <dd>{{- if eq $lastUpdated "待确认" -}}{{- $lastUpdated -}}{{- else -}}<time datetime="{{ $lastUpdated }}">{{ $lastUpdated }}</time>{{- end -}}</dd>
-  </div>
-  <div>
-    <dt>文档状态</dt>
-    <dd><span class="docs-status docs-status-{{ $status }}">{{ $statusLabel }}</span></dd>
-  </div>
-</dl>

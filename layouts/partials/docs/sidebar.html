@@ -5,7 +5,6 @@
     <div class="sidebar" id="sidebar">
       <div class="sidebar-tree docs-sidebar-tree">
         <a class="docs-sidebar-title" href="{{ $docs.RelPermalink }}">{{ $docs.Title }}</a>
-        <p class="docs-sidebar-note">技术文档与操作指南</p>
         <a class="docs-home-link" href="{{ "zh-cn/" | relURL }}">返回中文首页</a>
         <nav class="docs-nav" aria-label="文档目录">
           {{- range $docs.Sections.ByWeight }}
@@ -17,7 +16,7 @@
                 {{- range where $group.RegularPages.ByWeight "Params.hidden" "!=" true }}
                   <li>
                     <a class="{{ if eq .RelPermalink $current.RelPermalink }}active{{ end }}"
-                      href="{{ .RelPermalink }}">{{ .Title }}{{- if eq .Params.docStatus "draft" }}<span class="docs-nav-badge">草稿</span>{{ end }}</a>
+                      href="{{ .RelPermalink }}">{{ .Title }}</a>
                   </li>
                 {{- end }}
               </ul>

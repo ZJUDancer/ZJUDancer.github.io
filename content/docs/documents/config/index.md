@@ -1,6 +1,6 @@
 ---
 title: "Config 配置管理模块"
-description: "dconfig 集中配置与热更新机制的代码阅读笔记。"
+description: "集中配置、机器人参数与热更新机制。"
 weight: 7
 lastUpdated: "2026-12-24"
 maintainer: "待确认"
@@ -8,12 +8,12 @@ appliesTo: "待确认"
 docStatus: "draft"
 ---
 
-## 一、概述
+## 模块结构
 
-`dconfig` 是我们的集中配置仓库，承担两项核心职责：
+`dconfig` 集中存放场地、网络和机器人个体参数，分为静态常量与动态配置两部分：
 
-1. **静态常量定义**：通过 C++ 头文件 `dconstant.hpp` 提供编译期可用的场地几何参数与网络参数。
-2. **动态配置热更新**：通过 Python 脚本 `config_watchdog.py` 监听配置文件目录，在 YAML 文件发生变化时自动调用 `rosparam load` 并向对应模块发布通知。
+1. C++ 头文件 `dconstant.hpp` 提供编译期使用的场地几何参数与网络参数。
+2. Python 脚本 `config_watchdog.py` 监听 YAML 配置变化，调用 `rosparam load` 并通知对应模块。
 
 模块的目录结构如下：
 

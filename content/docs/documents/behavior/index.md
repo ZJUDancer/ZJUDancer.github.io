@@ -1,6 +1,6 @@
 ---
 title: "Behavior 行为控制模块"
-description: "dancer-behavior 行为树与策略模块的代码阅读笔记。"
+description: "行为树、角色与技能的代码结构。"
 weight: 1
 lastUpdated: "2026-12-24"
 maintainer: "待确认"
@@ -8,44 +8,23 @@ appliesTo: "待确认"
 docStatus: "draft"
 ---
 
-## Overview
+## 模块结构
 
-`dancer-behavior` 是我们的策略模块，其主要由以下组件组成：
+`dancer-behavior` 根据赛场信息决定机器人当前要做什么，代码分为以下几层：
 
-*   `btree`: 行为树 (Behavior Tree)，是我们策略的高层抽象
-*   `core`: 基于 `btree` 模块，并且与我们机器人的实际相结合的底层抽象
-*   `role`: 机器人的角色，如 `Striker`、`Defender` 等
-*   `skill`: 机器人的技能，包含了头部与身体的技能。如 `SeekBall`、`Kick` 等
-*   `util`: 一些实用函数或者封装
+* `btree`：行为树的基本结构。
+* `core`：把行为树与机器人状态、角色和技能连接起来。
+* `role`：Striker、Defender 等场上角色。
+* `skill`：SeekBall、Kick 等头部和身体技能。
+* `util`：通用函数与封装。
 
-整个策略模块的运转流程如下：
+节点启动后先读取参数并确定初始 Role。运行期间，视觉、步态、裁判盒和队友消息统一保存到 `DBlackboard`，Role 再根据这些信息选择 Skill。Skill 输出 `BodyCommand` 和 `HeadCommand`，合成 `ActionCommand` 后发送给 `dancer-motion`，随后进入下一个运行周期。
 
-0. 初始化，读取 Parameter Server 中的参数，并设定初始 Role
-1. 通过 ROS Topic 的订阅，接收视觉、步态、裁判盒以及队友的信息，并保存于 `DBlackboard` 中
-2. 若下位机已经开机，则根据当前的 Role 与 `DBlackboard` 中的信息，执行对应的 Skill。
-3. Skill 在执行完毕之后，会产生对应的身体动作 `BodyCommand` 与头部动作 `HeadCommand`，两者合成 `ActionCommand`，并通过 ROS Topic 发送给步态模块 `dancer-motion`
-4. 一个运行周期结束，重复步骤 1-4
-
-补充说明
-1. **Voronoi 区域计算**  
-   通过 `voronoi_region` 属性计算机器人在场上的最优区域，用于辅助团队协作与位置分配。
-2. **团队协作**  
-   通过 `update_team_info` 和 `check_team_info` 方法实现团队信息共享与任务分配，提升整体协同效率。
-3. **状态管理**  
-   通过 `set_state` 方法管理不同的行为状态，以支持机器人在不同场景下的动作切换。
-4. **异常处理**  
-   对下位机连接状态、球的可见性等关键运行信息进行监控和处理，确保系统运行的稳定性与可靠性。
+`voronoi_region` 用于划分场上区域，`update_team_info` 和 `check_team_info` 处理队友信息，`set_state` 切换行为状态。代码还会记录下位机连接状态和球的可见性，供角色与技能判断。
 
 ## Behavior Tree
 
-**📘 参考 Wiki：**  
-**[Behavior Trees Wiki（点击查看）](https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees)**
-`btree` 是该文章的完整实现。
-在 Wiki 中需要重点关注的概念主要有：
-1. **Leaf Task**：`Action` 与 `Condition`
-2. **Branch Task**：`Sequence`、`Selector` 与 `Parallel`
-3. **Decorator**
-了解基本概念后，可以查看 `dancer-behavior/src/dbehavior/btree` 中的示例。
+`btree` 实现了 [Behavior Trees Wiki](https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees) 中的行为树结构。阅读代码前可以先分清 Leaf Task（`Action`、`Condition`）、Branch Task（`Sequence`、`Selector`、`Parallel`）和 Decorator，示例位于 `dancer-behavior/src/dbehavior/btree`。
 
 
 ## Core
@@ -74,17 +53,6 @@ role 组件中主要有以下角色：
 ## Skill
 
 skill 组件中包含了许多常用技能。
-
-## 前置知识
-
-关于行为树的基础知识，可以阅读下列文档：
-http://www.aisharing.com/archives/90
-但是这个版本的行为树与机器人代码中的有差异，仅供初步了解。
-
-若要进一步了解并调试机器人，请务必阅读下面的文档：
-https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees
-
----
 
 ## 代码组成
 
